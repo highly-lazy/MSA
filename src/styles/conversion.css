@@ -636,3 +636,43 @@ body.menu-open .mobile-bar {
 .contact-list li > span {
   min-width: 0;
 }
+
+/* ---------- SMS consent (optional opt-in) ---------- */
+.sms-consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  cursor: pointer;
+}
+.form-card--dark .sms-consent {
+  color: var(--muted-d);
+}
+.sms-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.sms-consent a {
+  color: inherit;
+  text-decoration: underline;
+  word-break: break-all;
+}
+.legal ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.legal li + li {
+  margin-top: 6px;
+}
+.legal__see {
+  margin-top: 40px;
+  font-weight: 700;
+}
+.legal__see a {
+  color: var(--accent-ink);
+}

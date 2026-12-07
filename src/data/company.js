@@ -31,6 +31,15 @@ export const CONTACT = {
   mapDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=2004+Carmel+Dr,+Jamison,+PA+18929',
 }
 
+// SMS program details (TCR / 10DLC registration). The consent checkbox, the
+// Privacy Policy and the SMS Terms all read from here, so they always match.
+export const SMS = {
+  brand: CONTACT.legalName,
+  campaignTypes: 'customer care, quote follow-ups, load and delivery status updates, and driver application updates',
+  privacyUrl: `${SITE_URL}/privacy`,
+  termsUrl: `${SITE_URL}/terms#sms`,
+}
+
 // Pre-addressed email link. `body` is an array of lines.
 export function mailto({ to = CONTACT.email, subject = '', body = [] } = {}) {
   const q = []

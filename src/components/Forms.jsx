@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CONTACT, mailto } from '../data/company'
+import { Link } from 'react-router-dom'
+import { CONTACT, SMS, mailto } from '../data/company'
 import { EQUIPMENT } from '../data/operations'
 import submitForm from '../lib/submitForm'
 import Icon from './Icon'
@@ -8,7 +9,8 @@ import Icon from './Icon'
 function useForm(initial, { subject, to, format }) {
   const [values, setValues] = useState(initial)
   const [status, setStatus] = useState('idle') // idle | sending | sent | mailto | error
-  const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }))
+  const set = (k) => (e) =>
+    setValues((v) => ({ ...v, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -65,9 +67,24 @@ const Field = ({ label, children }) => (
   </label>
 )
 
+// Optional SMS opt-in (TCR / 10DLC). Never required: the form submits either way.
+function SmsConsent({ checked, onChange }) {
+  return (
+    <label className="sms-consent">
+      <input type="checkbox" checked={checked} onChange={onChange} />
+      <span>
+        By checking this box, you are agreeing to receive SMS messages from {SMS.brand}. This includes SMS messages
+        for {SMS.campaignTypes}. Message frequency varies. Message and data rates may apply. See privacy policy
+        at <Link to="/privacy#sms">{SMS.privacyUrl}</Link>. Message HELP for help. Reply STOP to any message to opt
+        out. (Optional)
+      </span>
+    </label>
+  )
+}
+
 export function QuoteForm() {
   const { values, setValues, set, status, onSubmit } = useForm(
-    { name: '', company: '', phone: '', email: '', origin: '', destination: '', role: 'Shipper', equipment: 'Dry van', temp: '', freight: '', date: '' },
+    { name: '', company: '', phone: '', email: '', origin: '', destination: '', role: 'Shipper', equipment: 'Dry van', temp: '', freight: '', date: '', sms: false },
     {
       subject: (v) => `Quote request — ${v.origin || 'lane'} to ${v.destination || ''}`.trim(),
       to: CONTACT.email,
@@ -75,6 +92,7 @@ export function QuoteForm() {
         Name: v.name, Company: v.company, 'I am a': v.role, Phone: v.phone, Email: v.email,
         Pickup: v.origin, Delivery: v.destination, Equipment: v.equipment,
         'Temperature (°F)': v.equipment === 'Reefer' ? v.temp : '', 'Freight & weight': v.freight, 'Pickup date': v.date,
+        'SMS consent': v.sms ? 'Yes' : 'No',
       }),
     },
   )
@@ -127,6 +145,7 @@ export function QuoteForm() {
           </select>
         </Field>
       </div>
+      <SmsConsent checked={values.sms} onChange={set('sms')} />
       {status === 'error' && <p className="form__error" role="alert">That didn&rsquo;t send. Please call {CONTACT.phone} or email {CONTACT.email}.</p>}
       <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Request a quote'} <Icon name="arrow" size={18} />
@@ -137,11 +156,11 @@ export function QuoteForm() {
 
 export function ApplicationForm() {
   const { values, set, status, onSubmit } = useForm(
-    { name: '', phone: '', email: '', track: 'Company driver', experience: '' },
+    { name: '', phone: '', email: '', track: 'Company driver', experience: '', sms: false },
     {
       subject: (v) => `Driver application — ${v.name || 'new applicant'} (${v.track})`,
       to: CONTACT.recruiting,
-      format: (v) => ({ Name: v.name, Phone: v.phone, Email: v.email, 'Interested in': v.track, 'CDL & experience': v.experience }),
+      format: (v) => ({ Name: v.name, Phone: v.phone, Email: v.email, 'Interested in': v.track, 'CDL & experience': v.experience, 'SMS consent': v.sms ? 'Yes' : 'No' }),
     },
   )
 
@@ -167,6 +186,7 @@ export function ApplicationForm() {
       <Field label="CDL class & experience">
         <textarea rows="3" value={values.experience} onChange={set('experience')} placeholder="Class A, 3 years OTR…" />
       </Field>
+      <SmsConsent checked={values.sms} onChange={set('sms')} />
       {status === 'error' && <p className="form__error" role="alert">That didn&rsquo;t send. Please call {CONTACT.phone} or email {CONTACT.email}.</p>}
       <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Submit application'} <Icon name="arrow" size={18} />

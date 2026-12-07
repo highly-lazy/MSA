@@ -32,6 +32,6 @@ export const PAGES = {
   },
   '/terms': {
     title: 'Terms & Conditions | MSA Transportation Inc',
-    description: 'Terms of use for the MSA Transportation Inc website.',
+    description: 'Terms of use and SMS messaging terms for MSA Transportation Inc.',
   },
 }
