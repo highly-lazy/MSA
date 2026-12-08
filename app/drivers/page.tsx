@@ -57,8 +57,8 @@ export default function Drivers() {
                 <>Current DOT medical card</>,
                 <>Driving record and background reviewed as federal rules require</>,
               ].map((r, i) => (
-                <Reveal as="li" key={i} className="grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-lg">
-                  <span className="label pt-1.5 text-concrete-dark">0{i + 1}</span>
+                <Reveal as="li" key={i} className="step grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-lg">
+                  <span className="step-n label pt-1.5 text-concrete-dark">0{i + 1}</span>
                   <span>{r}</span>
                 </Reveal>
               ))}

@@ -63,6 +63,14 @@ Each lead opens with a header (`🟨 NEW SHIPPER/BROKER QUOTE`, `🟦 NEW DRIVER
 ### Testing without a real bot
 `TELEGRAM_API_BASE` lets you point the server at a local mock that records what it receives. All three lead types were tested this way: per-type chats, topic routing, the retry, HTML escaping and the location block. **Before launch, send one test lead of each type to a real test chat.**
 
+## Christmas theme
+
+From **Dec 1 to Jan 6** (by the visitor's own date), the site switches to its holiday look on its own: a greeting strip, string lights under the header, light snow on the hero sections, a red/white/green lane line in the footer and page heroes, and a holiday line in the CTA band. Outside those dates none of it shows, and no redeploy is needed.
+
+- Force it on or off with `NEXT_PUBLIC_SEASON=christmas` or `NEXT_PUBLIC_SEASON=off`.
+- The snow stops when the hero is off screen, and never runs for visitors who ask for reduced motion.
+- Seasonal elements carry the `.xmas-only` class. Styles live at the end of `app/globals.css`, the date logic in `lib/season.ts`.
+
 ## Testimonials
 
 Add entries to `content/testimonials.json`:

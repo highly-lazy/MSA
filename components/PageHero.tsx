@@ -1,4 +1,5 @@
 import Photo from './Photo'
+import Snow from './Snow'
 
 // Inner-page hero: text left, photo bleeding off the right edge.
 export default function PageHero({
@@ -21,13 +22,14 @@ export default function PageHero({
   accent?: 'cold'
 }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-asphalt text-paper">
-      <div className="grid md:grid-cols-12">
+    <section className="on-dark relative isolate overflow-hidden bg-asphalt text-paper">
+      <Snow density={45} />
+      <div className="relative z-[1] grid md:grid-cols-12">
         <div className="wrap md:col-span-7 md:pr-12 md:mr-0 py-16 md:py-24">
           <p className="label text-concrete-light">
             <span className={accent === 'cold' ? 'text-cold' : 'text-signal'}>{code}</span> / {label}
           </p>
-          <h1 className="mt-5 text-6xl sm:text-7xl lg:text-8xl">{title}</h1>
+          <h1 className="rise rise-1 mt-5 text-6xl sm:text-7xl lg:text-8xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg text-paper/80">{lede}</p>
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
@@ -41,7 +43,7 @@ export default function PageHero({
           />
         )}
       </div>
-      <div className={accent === 'cold' ? 'h-1 bg-[repeating-linear-gradient(90deg,var(--color-cold)_0_28px,transparent_28px_48px)]' : 'lane'} aria-hidden="true" />
+      <div className={`lane-move ${accent === 'cold' ? 'h-1 bg-[repeating-linear-gradient(90deg,var(--color-cold)_0_28px,transparent_28px_48px)]' : 'lane lane-xmas'}`} aria-hidden="true" />
     </section>
   )
 }

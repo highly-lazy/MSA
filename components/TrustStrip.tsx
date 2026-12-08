@@ -14,7 +14,7 @@ export default function TrustStrip() {
     <section aria-label="Authority and insurance" className="on-dark bg-asphalt-2 text-paper">
       <dl className="wrap grid grid-cols-2 gap-px md:grid-cols-5">
         {items.map(([k, v]) => (
-          <div key={k} className="border-l border-rule-dark py-6 pl-4 first:border-l-0 md:first:pl-0">
+          <div key={k} className="trust-cell border-l border-rule-dark py-6 pl-4 first:border-l-0 md:first:pl-0">
             <dt className="label text-concrete-light">{k}</dt>
             <dd className="mt-1 font-mono text-lg">{v}</dd>
           </div>

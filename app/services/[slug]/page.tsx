@@ -39,8 +39,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-5xl">What you get</h2>
             <ul className="mt-8 border-t-2 border-asphalt">
               {s.points.map((pt, i) => (
-                <li key={pt} className="grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-lg">
-                  <span className={`label pt-1.5 ${s.accent === 'cold' ? 'text-[#2f6f95]' : 'text-concrete-dark'}`}>0{i + 1}</span>
+                <li key={pt} className="step grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-lg">
+                  <span className={`step-n label pt-1.5 ${s.accent === 'cold' ? 'text-[#2f6f95]' : 'text-concrete-dark'}`}>0{i + 1}</span>
                   {pt}
                 </li>
               ))}
@@ -62,9 +62,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul className="mt-6 grid gap-px bg-rule md:grid-cols-3">
             {others.map((o) => (
               <li key={o.slug} className="bg-paper-2">
-                <Link href={`/services/${o.slug}`} className="group flex items-baseline justify-between gap-4 p-6 hover:bg-paper">
+                <Link href={`/services/${o.slug}`} className="group flex items-baseline justify-between gap-4 p-6 transition-colors hover:bg-asphalt hover:text-paper">
                   <span className="font-display text-3xl font-extrabold uppercase">{o.name}</span>
-                  <span className="label text-concrete-dark group-hover:text-asphalt">{o.code} →</span>
+                  <span className="label text-concrete-dark transition-transform group-hover:translate-x-1 group-hover:text-signal">{o.code} →</span>
                 </Link>
               </li>
             ))}

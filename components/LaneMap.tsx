@@ -51,6 +51,7 @@ export default function LaneMap({ className = '' }: { className?: string }) {
               </text>
             </g>
           ))}
+          <circle className="ping" cx={ORIGIN.x} cy={ORIGIN.y} r="12" fill="none" stroke="#f5b800" strokeWidth="2" />
           <circle cx={ORIGIN.x} cy={ORIGIN.y} r="11" fill="#f5b800" />
           <circle cx={ORIGIN.x} cy={ORIGIN.y} r="20" fill="none" stroke="#f5b800" strokeWidth="1.5" />
           <text x={ORIGIN.x + 26} y={ORIGIN.y + 46} textAnchor="start" fill="#f5b800" fontFamily="var(--font-mono)" fontSize="14" letterSpacing="1.2">

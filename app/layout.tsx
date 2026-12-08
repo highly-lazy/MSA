@@ -5,7 +5,9 @@ import Attribution from '@/components/Attribution'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
 import MobileBar from '@/components/MobileBar'
+import HolidayBanner from '@/components/HolidayBanner'
 import { jsonLd, pageMeta } from '@/lib/seo'
+import { seasonScript } from '@/lib/season'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -33,16 +35,18 @@ export const viewport: Viewport = { themeColor: '#111315' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available so reveal animations only hide content when they can show it again. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
       </head>
       <body>
         <a href="#main" className="sr-only z-50 bg-signal px-4 py-2 text-asphalt focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
           Skip to content
         </a>
+        <HolidayBanner />
         <Header />
         <main id="main">{children}</main>
         <Footer />

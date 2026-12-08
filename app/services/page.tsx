@@ -28,7 +28,7 @@ export default function Services() {
       </PageHero>
       <div className="wrap divide-y-2 divide-asphalt py-10">
         {SERVICES.map((s, i) => (
-          <Reveal key={s.slug} as="section" className="grid gap-8 py-14 md:grid-cols-12">
+          <Reveal key={s.slug} as="section" className="group grid gap-8 py-14 md:grid-cols-12">
             <div className="md:col-span-5">
               <p className="label text-concrete-dark">
                 <span className={s.accent === 'cold' ? 'text-[#2f6f95]' : 'text-signal'}>0{i + 1}</span> / {s.code}
@@ -38,7 +38,7 @@ export default function Services() {
               <Link href={`/services/${s.slug}`} className="btn btn-line mt-6">{s.name} details <Icon name="arrow" /></Link>
             </div>
             <div className="md:col-span-4">
-              <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" />
+              <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" className="zoom" />
             </div>
             <Manifest className="md:col-span-3" rows={s.manifest} />
           </Reveal>

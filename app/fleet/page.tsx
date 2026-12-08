@@ -52,7 +52,7 @@ export default function Fleet() {
           <div className="mt-10 grid gap-4 md:grid-cols-12">
             {GALLERY.map((name, i) => (
               <Reveal as="figure" key={name} className={SPAN[i]}>
-                <Photo name={name} alt={`MSA Transportation fleet photo ${i + 1}`} sizes="(min-width: 768px) 60vw, 100vw" ratio={RATIO[i]} />
+                <Photo name={name} alt={`MSA Transportation fleet photo ${i + 1}`} sizes="(min-width: 768px) 60vw, 100vw" ratio={RATIO[i]} className="zoom" />
               </Reveal>
             ))}
           </div>

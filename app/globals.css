@@ -204,3 +204,173 @@
   .js [data-reveal] { opacity: 1; transform: none; }
   .js .draw path.lane-path { stroke-dashoffset: 0; }
 }
+
+/* ======================================================================
+   HOVERS & MOTION
+   All of it is switched off by the prefers-reduced-motion block above
+   (transition/animation: none), except the static hover colours.
+   ====================================================================== */
+
+/* Buttons: a darker band wipes in from the left; the arrow moves ahead. */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: currentColor;
+  opacity: 0.12;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover::before { transform: scaleX(1); }
+.btn-line::before, .btn-ink::before { display: none; }
+.btn svg { transition: transform 0.25s ease; }
+.btn:hover svg { transform: translateX(4px); }
+
+/* Nav links: a lane line draws in under the link. */
+.nav-link { position: relative; padding-block: 0.35rem; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--color-signal) 0 10px, transparent 10px 15px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after, .nav-link[aria-current='page']::after { transform: scaleX(1); }
+
+/* Moving road: dashes drift like lane lines seen from a cab. */
+@keyframes lane-move { to { background-position: 48px 0; } }
+.lane-move { animation: lane-move 1.4s linear infinite; }
+
+/* Photo cards: slow push-in on hover (real photo or placeholder texture). */
+.zoom > img, .zoom[role='img'] > div:first-child { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.group:hover .zoom > img,
+.group:hover .zoom[role='img'] > div:first-child,
+.zoom:hover > img,
+.zoom[role='img']:hover > div:first-child { transform: scale(1.05); }
+
+/* Card title rule: the dark line under the title turns into a signal lane. */
+.card-rule { position: relative; }
+.card-rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 4px;
+  background: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group:hover .card-rule::after { transform: scaleX(1); }
+
+/* Manifest rows light up like a highlighted line on a bill of lading. */
+.manifest > div { transition: background-color 0.2s, padding-left 0.25s; box-shadow: inset 0 0 0 0 var(--color-signal); }
+.manifest > div:hover { background: rgb(245 184 0 / 0.1); padding-left: 0.6rem; box-shadow: inset 3px 0 0 0 var(--color-signal); }
+
+/* Numbered steps */
+.step { transition: background-color 0.2s, padding-left 0.25s; }
+.step:hover { padding-left: 0.5rem; }
+.step:hover .step-n { color: var(--color-signal); }
+
+/* Trust strip cells */
+.trust-cell { transition: background-color 0.2s; }
+.trust-cell:hover { background: rgb(255 255 255 / 0.04); }
+
+/* Form fields lift slightly on focus */
+.input { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+.input:hover { border-color: #8f8a80; }
+
+/* Hero headline: lines rise in one after another on load. */
+@keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.31s; }
+.rise-4 { animation-delay: 0.44s; }
+.rise-5 { animation-delay: 0.6s; }
+
+/* Lane map origin pulse */
+@keyframes ping { 0% { r: 12; opacity: 0.9; } 100% { r: 34; opacity: 0; } }
+.ping { animation: ping 2.2s ease-out infinite; }
+
+/* Mobile bar press feedback */
+.press:active { filter: brightness(1.15); }
+
+/* ======================================================================
+   CHRISTMAS SEASON
+   <html class="xmas"> is set by an inline script in app/layout.tsx from the
+   visitor's date (Dec 1 – Jan 6), so it switches itself on and off without
+   a redeploy. Everything seasonal is marked .xmas-only.
+   ====================================================================== */
+:root { --xmas-red: #d23b2f; --xmas-green: #2f8a57; --xmas-pine: #183a2a; }
+.xmas-only { display: none !important; }
+html.xmas .xmas-only { display: revert !important; }
+html.xmas .xmas-only.flex { display: flex !important; }
+html.xmas .xmas-only.block { display: block !important; }
+
+/* String lights hanging under the header */
+.lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 18px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lights::before { /* the wire */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  border-bottom: 1.5px solid #2c3034;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: repeating-radial-gradient(ellipse at 50% -40%, transparent 0 26px, #2c3034 26px 27.5px, transparent 27.5px 40px);
+  opacity: 0.9;
+}
+.lights { display: flex; justify-content: space-around; }
+.bulb {
+  position: relative;
+  top: 4px;
+  width: 7px;
+  height: 11px;
+  border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+  background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c), 0 0 14px 2px color-mix(in srgb, var(--c) 45%, transparent);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.bulb::before { /* socket */
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 1.5px;
+  width: 4px;
+  height: 4px;
+  background: #3a3f44;
+}
+.bulb:nth-child(4n + 1) { --c: var(--xmas-red); animation-delay: 0s; }
+.bulb:nth-child(4n + 2) { --c: var(--color-signal); animation-delay: 0.6s; }
+.bulb:nth-child(4n + 3) { --c: var(--xmas-green); animation-delay: 1.2s; }
+.bulb:nth-child(4n + 4) { --c: #f2efe8; animation-delay: 1.8s; }
+.bulb:nth-child(odd) { top: 6px; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
+
+/* Candy-stripe lane: the signal line goes festive for the season */
+html.xmas .lane-xmas {
+  background: repeating-linear-gradient(90deg, var(--xmas-red) 0 22px, transparent 22px 30px, #f2efe8 30px 52px, transparent 52px 60px, var(--xmas-green) 60px 82px, transparent 82px 90px);
+}
+@keyframes lane-move-xmas { to { background-position: 90px 0; } }
+html.xmas .lane-xmas.lane-move { animation-name: lane-move-xmas; animation-duration: 2.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}

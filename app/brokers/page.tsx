@@ -66,8 +66,8 @@ export default function Brokers() {
                 ['Tender', 'Send the rate confirmation; we confirm pickup.'],
                 ['Make it recurring', 'Steady freight can become a contracted lane on our round trips.'],
               ].map(([h, p], i) => (
-                <Reveal as="li" key={h} className="grid grid-cols-[3rem_1fr] border-b border-rule py-5">
-                  <span className="label pt-1 text-concrete-dark">0{i + 1}</span>
+                <Reveal as="li" key={h} className="step grid grid-cols-[3rem_1fr] border-b border-rule py-5">
+                  <span className="step-n label pt-1 text-concrete-dark">0{i + 1}</span>
                   <span>
                     <span className="font-display text-2xl font-bold uppercase">{h}</span>
                     <span className="mt-1 block text-asphalt/75">{p}</span>

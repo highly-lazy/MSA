@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { COMPANY, NAV } from '@/lib/site'
 import Icon from './Icon'
+import Lights from './Lights'
 import Logo from './Logo'
 
 export default function Header() {
@@ -42,7 +43,7 @@ export default function Header() {
                   <Link
                     href={n.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`font-display text-[1.05rem] font-bold uppercase tracking-wider hover:text-signal ${active ? 'text-signal' : ''}`}
+                    className={`nav-link font-display text-[1.05rem] font-bold uppercase tracking-wider transition-colors hover:text-signal ${active ? 'text-signal' : ''}`}
                   >
                     {n.label}
                   </Link>
@@ -70,12 +71,13 @@ export default function Header() {
           </button>
         </div>
       </div>
+      <Lights />
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-asphalt lg:hidden">
           <ul className="wrap divide-y divide-rule-dark py-4">
             {NAV.map((n, i) => (
               <li key={n.href}>
-                <Link href={n.href} className="flex items-baseline gap-4 py-4 font-display text-4xl font-extrabold uppercase">
+                <Link href={n.href} className="flex items-baseline gap-4 py-4 font-display text-4xl font-extrabold uppercase transition-[padding,color] hover:pl-2 hover:text-signal">
                   <span className="label text-signal">0{i + 1}</span>
                   {n.label}
                 </Link>
