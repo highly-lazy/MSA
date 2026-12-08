@@ -1,0 +1,77 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import CtaBand from '@/components/CtaBand'
+import Icon from '@/components/Icon'
+import Manifest from '@/components/Manifest'
+import PageHero from '@/components/PageHero'
+import Photo from '@/components/Photo'
+import Reveal from '@/components/Reveal'
+import { pageMeta } from '@/lib/seo'
+import { SERVICES, serviceBySlug } from '@/lib/services'
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return SERVICES.map((s) => ({ slug: s.slug }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const s = serviceBySlug((await params).slug)
+  if (!s) return {}
+  return pageMeta({ title: s.title, description: s.description, path: `/services/${s.slug}` })
+}
+
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const s = serviceBySlug((await params).slug)
+  if (!s) notFound()
+  const others = SERVICES.filter((o) => o.slug !== s.slug)
+
+  return (
+    <>
+      <PageHero code={s.code} label={`Services / ${s.name}`} title={s.h1} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} accent={s.accent}>
+        <Link href={`/brokers?equipment=${encodeURIComponent(s.name)}#quote`} className="btn btn-signal">Get a {s.name} Quote <Icon name="arrow" /></Link>
+        <Link href="/contact" className="btn btn-line">Ask dispatch</Link>
+      </PageHero>
+
+      <section className="py-20 md:py-28">
+        <div className="wrap grid gap-14 md:grid-cols-12">
+          <Reveal className="md:col-span-6">
+            <h2 className="text-5xl">What you get</h2>
+            <ul className="mt-8 border-t-2 border-asphalt">
+              {s.points.map((pt, i) => (
+                <li key={pt} className="grid grid-cols-[3rem_1fr] border-b border-rule py-4 text-lg">
+                  <span className={`label pt-1.5 ${s.accent === 'cold' ? 'text-[#2f6f95]' : 'text-concrete-dark'}`}>0{i + 1}</span>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal className="md:col-span-5 md:col-start-8">
+            <h2 className="text-5xl">Load sheet</h2>
+            <Manifest className="mt-8" rows={s.manifest} />
+            {s.slug === 'reefer' && (
+              <Photo name="reefer-unit-detail.jpg" alt="Close-up of a reefer unit temperature display" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 3" className="mt-8" />
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-paper-2 py-16">
+        <div className="wrap">
+          <h2 className="label text-concrete-dark">Other services</h2>
+          <ul className="mt-6 grid gap-px bg-rule md:grid-cols-3">
+            {others.map((o) => (
+              <li key={o.slug} className="bg-paper-2">
+                <Link href={`/services/${o.slug}`} className="group flex items-baseline justify-between gap-4 p-6 hover:bg-paper">
+                  <span className="font-display text-3xl font-extrabold uppercase">{o.name}</span>
+                  <span className="label text-concrete-dark group-hover:text-asphalt">{o.code} →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  )
+}

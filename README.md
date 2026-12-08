@@ -1,101 +1,120 @@
-# MSA Transportation Inc — Website
+# MSA Transportation Inc. — website
 
-Marketing site for MSA Transportation Inc (dry van & reefer
-truckload, Jamison PA — USDOT 3498597 / MC-1153963). React + Vite +
-React Router, no animation library: motion is CSS plus tiny IntersectionObserver
-/ requestAnimationFrame hooks.
+Next.js (App Router) + TypeScript + Tailwind CSS v4. Every page is prerendered to static HTML, so all text is in the HTML for search engines. Lead forms post to a server route (`/api/lead`) that delivers each lead to Telegram.
+
+## Setup
 
 ```bash
 npm install
-npm run dev        # develop
-npm run build      # production build → dist/
-npm run preview    # serve the build locally
+cp .env.example .env.local   # fill in the keys you have
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production build
+npm run lint                 # type check
 ```
 
-Pages:
+Deploy: import the repo in Vercel (framework preset **Next.js**) and add the environment variables from `.env.example` under Project → Settings → Environment Variables.
 
-- `/` hero + rate bar, credentials, audience paths, services, fleet, why MSA, process, coverage, highway band, FAQ, quote
-- `/about` story, our trucks, departments
-- `/safety` walk-around scanner and compliance
-- `/brokers` carrier packet, customer promises, FAQ
-- `/drivers` requirements, application, driver FAQ
-- `/privacy`, `/terms`, and a 404 page
+## Environment variables
 
-Which page a section lives on is set in one place, `SECTION_PAGE` in `src/data/company.js`; build links with
-`sectionLink(id)`. Titles and descriptions are in `src/data/pages.js`. The build writes a static HTML file per page
-(see `vite.config.js`) so search engines and link previews get the right ones.
+| Variable | Needed | What it is |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | yes | Public URL, used for canonical links, sitemap and Open Graph |
+| `TELEGRAM_BOT_TOKEN` | yes | Bot token from BotFather. Server-only, never sent to the browser |
+| `TELEGRAM_CHAT_SHIPPER` / `_DRIVER` / `_GENERAL` | option A | One chat ID per lead type |
+| `TELEGRAM_CHAT_ID` + `TELEGRAM_TOPIC_SHIPPER` / `_DRIVER` / `_GENERAL` | option B | One supergroup with Topics. Takes priority over option A when `TELEGRAM_CHAT_ID` is set |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | recommended | Cloudflare Turnstile. Without the secret, the spam check is skipped and a warning is logged |
+| `RESEND_API_KEY`, `LEAD_FALLBACK_EMAIL`, `RESEND_FROM` | recommended | Email fallback when Telegram fails. `LEAD_FALLBACK_EMAIL` can be a comma-separated list |
+| `NEXT_PUBLIC_GA_ID` | optional | GA4 measurement ID (`G-…`) |
+| `TELEGRAM_API_BASE` | tests only | Points the Telegram client at a mock server |
 
-## Replace placeholders with real data
+## Telegram
 
-Everything factual lives in `src/data/`. Nothing is invented: anything that is
-not verified is `null` and renders as `XX+` / `[X]+ Years` / `[Add …]` until
-you fill it in.
+### Create the bot
+1. In Telegram, open **@BotFather** and send `/newbot`.
+2. Choose a name and a username ending in `bot`. BotFather replies with the token, which goes in `TELEGRAM_BOT_TOKEN`.
 
-| What | File | Notes |
-| --- | --- | --- |
-| Phone, emails, address, MC/DOT, social links | `src/data/company.js` (`CONTACT`, `SOCIAL`) | All mail goes to info@msatransport.com; `email` and `recruiting` can be split. Social icons only render for URLs you add. |
-| Stats (drivers, miles, loads) | `src/data/company.js` (`STATS`) | Set `value` from `null` to a number; counters animate automatically. Years / fleet size / states are already set from verified data. |
-| Audience cards, carrier packet documents | `src/data/operations.js` (`AUDIENCES`, `PACKET_DOCS`) | Packet documents are sent by email on request — list only what MSA actually provides. |
-| Departments | `src/data/people.js` (`DEPARTMENTS`) | Delete any department MSA does not actually staff. |
-| Testimonials | `src/data/operations.js` (`TESTIMONIALS`) | Marked "Placeholder" until you set `placeholder: false`. |
-| Driver pay / home time / benefits | `src/data/operations.js` (`DRIVER_INFO`) | Items with `todo` show a dashed placeholder. |
-| Services, fleet, own trucks, safety, process, FAQ | `src/data/operations.js` | Services: dry van, reefer, power only, dedicated lanes, interstate truckload. |
-| Service area | `src/data/company.js` (`COVERAGE`) | `served: 'all48'` reflects the company's stated coverage — change to a list of state codes if that is not accurate. Lane arcs on the map are illustrative. |
+### Option A: a chat per lead type
+1. Create three groups (for example *MSA – Quotes*, *MSA – Drivers*, *MSA – General*) and add the bot to each one.
+2. Send any message in each group.
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser. Each group appears as `"chat":{"id":-100…}`. Put those IDs in `TELEGRAM_CHAT_SHIPPER`, `TELEGRAM_CHAT_DRIVER` and `TELEGRAM_CHAT_GENERAL`.
 
-## Hero photo, video and seasons
+### Option B: one group with Topics
+1. Create a group, turn on **Topics** in its settings, then create three topics (Quotes, Drivers, General).
+2. Add the bot as an admin so it can post in topics.
+3. Post a message in each topic, then open `getUpdates`. `chat.id` goes in `TELEGRAM_CHAT_ID`. Each topic's `message_thread_id` goes in `TELEGRAM_TOPIC_SHIPPER`, `TELEGRAM_TOPIC_DRIVER` and `TELEGRAM_TOPIC_GENERAL`.
 
-- **Hero photo:** `hero-042.webp` (and `hero-042-sm.webp` for phones), a crop of Unit 042. A sharper original
-  (2000px or wider) would look better on large screens: replace both files and the preload line in `index.html`.
-- **"Delivering Excellence. Driving Trust." band:** a built-in animated dusk highway drawn on a canvas (no image or video
-  file): twinkling stars, three parallax skyline layers, perspective road with lamps, long-exposure light trails, a
-  truck driving ahead and wet-road reflections. It runs only while on screen and shows one still frame for
-  reduced-motion visitors. To use a real background video instead, put a silent, seamless 10–20 s loop in
-  `public/videos/` and set `VIDEO.src` / `VIDEO.webm` in `src/data/company.js`; it fades in over the scene.
-- **Fleet slider:** swipe / drag / arrows / dots (wraps around) with a gentle autoplay that pauses on hover, focus and touch. Slides come from `FLEET`.
-- **Seasons:** `public/images/seasons.webp` is sliced into four panels by CSS (no extra files). Copy is in
-  `SEASONS` (`src/data/operations.js`). The picture is illustrative, not MSA's own fleet.
+> `getUpdates` returns nothing while a webhook is set. This site uses no webhook, so it works out of the box.
 
-## Forms
+### What a lead looks like
+Each lead opens with a header (`🟨 NEW SHIPPER/BROKER QUOTE`, `🟦 NEW DRIVER APPLICATION` or `⬜ NEW GENERAL INQUIRY`). Quotes add a `Lane:` line. Then come the form fields, and finally a location and source block:
 
-The quote, driver-application and callback forms use `src/lib/submitForm.js`:
+- location entered in the form
+- approx. IP location, from Vercel's `x-vercel-ip-*` headers
+- page URL, referrer and UTM source/medium/campaign (saved on the first visit, in sessionStorage)
+- device type (mobile or desktop, from the user agent)
+- time in America/New_York
 
-- Set **`VITE_FORM_ENDPOINT`** at build time (e.g. a Formspree URL) and submissions are
-  POSTed there as JSON.
-- If it is not set, the form opens the visitor's email app with the details
-  pre-filled (to `CONTACT.email` / `CONTACT.recruiting`) so nothing is silently dropped.
+### Reliability
+- **Validation:** zod checks every submission in the browser and again on the server (`lib/leads/schema.ts`).
+- **Spam protection:** a honeypot field, Cloudflare Turnstile, and a limit of 5 submissions per IP per 10 minutes. The rate limit is held in memory per server instance; for one global limit, back it with a KV store.
+- **Telegram failure:** the server retries once, then emails the lead through Resend. If that also fails, it logs the lead in full (Vercel → Logs, search `LOST LEAD`) and tells the visitor to call.
+- **Analytics:** each successful submit fires the GA4 events `lead_shipper`, `lead_driver` or `lead_general`, plus `generate_lead` with a `lead_type` parameter.
 
-## Images
+### Testing without a real bot
+`TELEGRAM_API_BASE` lets you point the server at a local mock that records what it receives. All three lead types were tested this way: per-type chats, topic routing, the retry, HTML escaping and the location block. **Before launch, send one test lead of each type to a real test chat.**
 
-`public/images/` holds WebP files, all real MSA / supplied photos:
+## Testimonials
 
-- `unit-042*.webp`, `own-035*.webp` — the company's own trucks, kept at native resolution (plus 480px versions for
-  phones). They feed the **Our trucks** gallery (`OWN_TRUCKS` in `src/data/operations.js` — add an entry and
-  the gallery grows; each photo opens full-size in a lightbox), the story section and the safety scanner
-  (`safety-truck.webp`, unit 035 — hotspot positions, in % of the photo, live in `SAFETY_HOTSPOTS`).
-- `trailer-dry.webp`, `trailer-reefer.webp`, `tractor-volvo.webp` — the supplied product shots with the white
-  background removed (transparent WebP). The reefer source is only 590px wide, so a larger one would look sharper.
-- `hero-042*.webp`, `cab-042.webp` and `unit-042*.webp` are crops of `own-042.webp`, the original.
-- `own-042.webp` is kept only as the original photo; the site does not load it.
+Add entries to `content/testimonials.json`:
 
-Drop new photos in `public/images/` and reference them from `IMAGES` in `src/data/company.js`.
+```json
+[
+  {
+    "quote": "…",
+    "name": "Full Name",
+    "title": "Capacity Manager",
+    "company": "Company",
+    "rating": 5,
+    "date": "2026-12-01",
+    "source": "email",
+    "permission": true,
+    "logo": "/images/logos/company.png",
+    "logo_permission": false
+  }
+]
+```
 
-## Hosting
+- Only entries with `"permission": true` are shown. With none, the section is not rendered at all.
+- A logo is shown only when `"logo_permission": true` is set.
+- No `Review` or `AggregateRating` schema is emitted.
 
-Upload the contents of `dist/` (or the pre-built copy in `dist-prebuilt/`).
-Because the site uses client-side routing (`/about`, `/drivers` and so on), the host must
-serve `index.html` for unknown URLs — `_redirects` (Netlify), `.htaccess`
-(Apache) and `vercel.json` (Vercel) are already included. The old `/services`,
-`/careers` and `/contact` URLs redirect to the matching page or section, and so do old one-page links such as `/#drivers`.
+## Photos
 
-The live address is `https://www.msatransportinc.com` (`SITE_URL` in `src/data/company.js`). It is also written in
-`index.html`, `public/robots.txt` and `public/sitemap.xml`.
-`/privacy` and `/terms` are draft copy in `src/pages/Legal.jsx` — have counsel review.
+Put the owner's photos in `public/images/` under these exact names, then redeploy. A missing file renders as a gray block labelled `PHOTO: <name>`.
 
-## Structure
+`hero-truck-highway.jpg`, `hero-yard-wide.jpg`, `equip-dryvan.jpg`, `equip-reefer.jpg`, `equip-poweronly.jpg`, `reefer-unit-detail.jpg`, `fleet-cab-interior.jpg`, `fleet-01.jpg` … `fleet-08.jpg`, `driver-01.jpg`, `driver-02.jpg` (only with the drivers' written consent), `dock-loading.jpg`, `team-dispatch.jpg`, `og-image.jpg` (1200×630).
 
-- `src/pages/` — one file per page · `src/pages/Legal.jsx` — Privacy / Terms
-- `src/components/` — one component per section (Hero, Story, Drivers, Safety,
-  Services, Fleet, Process, Departments, Coverage, Partner, Recruit,
-  FAQ, Quote, Footer) plus Header, HelpWidget, MobileBar, Reveal, Icon, Art
-- `src/styles/` — `base.css` (tokens, buttons, header), `hero.css`, `sections*.css`, `conversion.css`, `marketing.css` (top bar, paths, carrier packet)
-- `public/us-states-map.svg` — public-domain state map used by the coverage section
+Until `og-image.jpg` exists, social previews use a generated text card served from `/og`.
+
+## Placeholders and TODOs
+
+Fill these in `lib/site.ts`. Until then, each one shows on the page with a dashed yellow outline.
+
+| Placeholder | Where it shows |
+|---|---|
+| `{{TRUCK_COUNT}}` | Home fleet section, Fleet page |
+| `{{TRAILER_COUNT}}` | Home fleet section, Fleet page |
+| `{{RESPONSE_HOURS}}` | Success message after every form |
+| `{{DRIVER_PAY}}` | Home driver section, Drive for MSA |
+| `{{HOME_TIME}}` | Home driver section, Drive for MSA |
+| `{{MIN_CDL_A_YEARS}}` | Driver requirements |
+| `{{AUTO_LIABILITY_LIMIT}}` | Trust strip (Home, Brokers) |
+| `{{CARGO_INSURANCE_LIMIT}}` | Trust strip (Home, Brokers) |
+| `{{REEFER_TEMP_RANGE}}` | Reefer service page |
+| `{{YARD_STREET_ADDRESS}}` | About and Contact; the yard map pins the exact spot once it is set |
+
+Other TODOs:
+- **Email:** the site uses `info@msatransport.com`, which the owner confirmed in November 2026. The brief suggested `dispatch@msatransportinc.com`; switch `COMPANY.email` if that inbox is created.
+- **USDOT / MC:** filled from the public FMCSA record (USDOT 3498597, MC 1153963) and linked to SAFER.
+- **SMS program wording** (TCR / 10DLC): set `SMS.campaignTypes` in `lib/site.ts` to match the campaign registered with TCR.
+- **Legal pages:** the Privacy Policy and Terms are drafts. Have counsel review them.
