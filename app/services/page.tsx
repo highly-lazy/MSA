@@ -38,7 +38,7 @@ export default function Services() {
               <Link href={`/services/${s.slug}`} className="btn btn-line mt-6">{s.name} details <Icon name="arrow" /></Link>
             </div>
             <div className="md:col-span-4">
-              <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" className="zoom" />
+              <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" position={s.photoPos} className="zoom" />
             </div>
             <Manifest className="md:col-span-3" rows={s.manifest} />
           </Reveal>

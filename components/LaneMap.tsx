@@ -22,7 +22,8 @@ export default function LaneMap({ className = '' }: { className?: string }) {
   return (
     <Reveal draw className={className}>
       <figure>
-        <svg viewBox="0 0 1000 440" className="h-auto w-full" role="img" aria-labelledby="lanemap-title">
+        <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <svg viewBox="0 0 1000 440" className="h-auto w-full min-w-[680px]" role="img" aria-labelledby="lanemap-title">
           <title id="lanemap-title">
             Schematic: trucks run from the Fairless Hills, Pennsylvania yard to every region of the 48 contiguous states
           </title>
@@ -59,7 +60,8 @@ export default function LaneMap({ className = '' }: { className?: string }) {
             <tspan x={ORIGIN.x + 26} dy="18">PA · YARD</tspan>
           </text>
         </svg>
-        <figcaption className="label mt-3 text-concrete-light">Schematic · not to scale · coverage: 48 contiguous states</figcaption>
+        </div>
+        <figcaption className="label mt-3 text-concrete-light">Schematic · not to scale · coverage: 48 contiguous states<span className="md:hidden"> · scroll ↔</span></figcaption>
       </figure>
     </Reveal>
   )

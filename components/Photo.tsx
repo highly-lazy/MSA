@@ -17,10 +17,19 @@ type Props = {
   ratio?: string
   /** object-position of the photo, e.g. '70% 50%' */
   position?: string
+  /** Drawn graphic to show while the photo is missing. */
+  fallback?: React.ReactNode
 }
 
-export default function Photo({ name, alt, sizes, priority, className = '', ratio, position }: Props) {
+export default function Photo({ name, alt, sizes, priority, className = '', ratio, position, fallback }: Props) {
   const style = ratio ? { aspectRatio: ratio } : undefined
+  if (!hasImage(name) && fallback) {
+    return (
+      <div style={style} className={`relative overflow-hidden bg-asphalt-2 ${className}`}>
+        {fallback}
+      </div>
+    )
+  }
   if (!hasImage(name)) {
     // Development: say which file is missing. Live site: a plain asphalt plate
     // with a lane stripe, so nothing looks broken while photos are pending.

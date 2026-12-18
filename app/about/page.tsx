@@ -4,6 +4,7 @@ import Manifest from '@/components/Manifest'
 import PageHero from '@/components/PageHero'
 import Photo from '@/components/Photo'
 import Reveal from '@/components/Reveal'
+import { GuideSign } from '@/components/Signs'
 import SectionHead from '@/components/SectionHead'
 import { pageMeta } from '@/lib/seo'
 import { addressLine, COMPANY } from '@/lib/site'
@@ -62,17 +63,46 @@ export default function About() {
           <SectionHead n="02" label="Locations" title={<>Office &amp;<br />yard</>} />
           <div className="mt-12 grid gap-6 md:grid-cols-12">
             <div className="md:col-span-5">
-              <Photo name="hero-yard-wide.jpg" alt="The MSA Transportation yard in Fairless Hills, PA" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 3" />
+              <Photo
+                name="hero-yard-wide.jpg"
+                alt="The MSA Transportation yard in Fairless Hills, PA"
+                sizes="(min-width: 768px) 40vw, 100vw"
+                ratio="4 / 3"
+                fallback={
+                  <GuideSign
+                    label="Highway sign: MSA office in Jamison, PA and yard in Fairless Hills, PA"
+                    caption="MSA TRANSPORTATION · BUCKS COUNTY, PA"
+                    rows={[
+                      { text: 'Jamison', sub: 'OFFICE · DISPATCH', arrow: '↖' },
+                      { text: 'Fairless Hills', sub: 'YARD · TRUCKS & TRAILERS', arrow: '↗' },
+                    ]}
+                  />
+                }
+              />
               <div className="mt-6"><Addresses /></div>
             </div>
             <div className="md:col-span-7">
-              <iframe
-                title="Map of the MSA Transportation yard in Fairless Hills, PA"
-                src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                className="h-[28rem] w-full border-2 border-asphalt grayscale md:h-full md:min-h-[32rem]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <div className="relative h-[28rem] border-2 border-asphalt bg-asphalt-2 md:h-full md:min-h-[32rem]">
+                {/* Shown until (or if) the map loads */}
+                <div className="absolute inset-0 grid place-items-center text-center text-paper/70">
+                  <p className="label">Map · Fairless Hills, PA</p>
+                </div>
+                <iframe
+                  title="Map of the MSA Transportation yard in Fairless Hills, PA"
+                  src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+                  className="relative h-full w-full grayscale"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label mt-3 inline-block underline underline-offset-4"
+              >
+                Open in Google Maps ↗
+              </a>
             </div>
           </div>
         </div>

@@ -9,6 +9,8 @@ export type Service = {
   description: string
   photo: string
   photoAlt: string
+  /** object-position so the truck stays in frame when cropped */
+  photoPos?: string
   lede: string
   points: string[]
   manifest: [string, string][]
@@ -25,6 +27,7 @@ export const SERVICES: Service[] = [
     description:
       'Asset-based dry van truckload from MSA Transportation Inc. — new trucks and trailers, experienced drivers, round trips and contracted lanes across the 48 contiguous states.',
     photo: 'equip-dryvan.jpg',
+    photoPos: '55% 72%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 999, with dry van trailer MSA3026',
     lede: 'Full truckload dry freight on our own trucks and trailers, run by drivers with years behind the wheel.',
     points: [
@@ -49,6 +52,7 @@ export const SERVICES: Service[] = [
     description:
       'Temperature-controlled reefer truckload from MSA Transportation Inc. New reefer trailers, experienced drivers and contracted lanes across the lower 48.',
     photo: 'equip-reefer.jpg',
+    photoPos: '42% 60%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
     lede: 'Temperature-controlled freight in new reefer trailers. Tell us the set point and we run it to spec.',
     points: [
@@ -74,6 +78,7 @@ export const SERVICES: Service[] = [
     description:
       'Power only from MSA Transportation Inc.: our tractor and experienced driver pull your preloaded or drop trailer, on spot moves or recurring lanes.',
     photo: 'equip-poweronly.jpg',
+    photoPos: '50% 55%',
     photoAlt: 'New Volvo VNL tractor, front view',
     lede: 'Your trailer, our tractor and driver. For preloaded trailers, drop-and-hook programs and trailer repositioning.',
     points: [
@@ -98,6 +103,7 @@ export const SERVICES: Service[] = [
     description:
       'MSA Transportation Inc. runs dedicated lanes contracted with large freight brokers, plus round trips from Fairless Hills, PA. Dry van, reefer and power only.',
     photo: 'fleet-01.jpg',
+    photoPos: '60% 55%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
     lede: 'Most of our work is planned freight: lanes we run again and again for large freight brokers, built around round trips.',
     points: [

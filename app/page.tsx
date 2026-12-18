@@ -6,6 +6,7 @@ import Manifest from '@/components/Manifest'
 import Photo from '@/components/Photo'
 import Reveal from '@/components/Reveal'
 import SectionHead from '@/components/SectionHead'
+import { HiringSign } from '@/components/Signs'
 import Snow from '@/components/Snow'
 import Testimonials from '@/components/Testimonials'
 import TrustStrip from '@/components/TrustStrip'
@@ -70,11 +71,11 @@ export default function Home() {
             title={<>Three ways<br />to move it</>}
             lede="Our own tractors and trailers, all new, all dispatched from one yard. Pick the trailer, or bring your own."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-12">
+          <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
             {equipment.map((s, i) => (
-              <Reveal key={s.slug} className={i === 0 ? 'md:col-span-6 md:row-span-2' : 'md:col-span-6'}>
+              <Reveal key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="group block">
-                  <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 50vw, 100vw" ratio={i === 0 ? '4 / 5' : '16 / 9'} className="zoom" />
+                  <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="1 / 1" position={s.photoPos} className="zoom" />
                   <div className="card-rule mt-4 flex items-baseline justify-between gap-4 border-b-2 border-asphalt pb-3">
                     <h3 className="text-4xl group-hover:underline group-hover:decoration-signal group-hover:decoration-4 group-hover:underline-offset-4">
                       {s.name}
@@ -100,7 +101,7 @@ export default function Home() {
             lede="Most of our freight is planned: lanes we run on contract with large freight brokers, built as round trips so trucks come back loaded and drivers come back home."
           />
           <div className="mt-14 grid gap-12 lg:grid-cols-12">
-            <LaneMap className="lg:col-span-8" />
+            <LaneMap className="min-w-0 lg:col-span-8" />
             <ol className="grid content-start gap-0 lg:col-span-4">
               {[
                 ['Lane', 'You send the lane, equipment and dates.'],
@@ -128,10 +129,10 @@ export default function Home() {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-12">
           <Reveal className="md:col-span-8">
-            <Photo name="fleet-04.jpg" alt="MSA Transportation unit 033, a new Volvo VNL, with a refrigerated trailer" sizes="(min-width: 768px) 66vw, 100vw" ratio="16 / 9" className="zoom" />
+            <Photo name="fleet-04.jpg" alt="MSA Transportation unit 033, a new Volvo VNL, with a refrigerated trailer" sizes="(min-width: 768px) 66vw, 100vw" ratio="16 / 9" position="45% 62%" className="zoom" />
           </Reveal>
           <Reveal className="wrap md:col-span-4 md:pl-0">
-            <Photo name="fleet-cab-interior.jpg" alt="Interior of a new MSA Transportation truck cab" sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" />
+            <Photo name="fleet-02.jpg" alt="MSA Transportation unit 999 with dry van trailer MSA3026" sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" position="55% 68%" className="zoom" />
             <Manifest
               className="mt-6"
               rows={[
@@ -150,7 +151,7 @@ export default function Home() {
       <section className="bg-paper-2 py-20 md:py-28">
         <div className="wrap grid gap-12 md:grid-cols-12 md:items-center">
           <Reveal className="md:col-span-5">
-            <Photo name="driver-01.jpg" alt="MSA Transportation driver beside a truck" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 5" className="zoom" />
+            <Photo name="driver-01.jpg" alt="MSA Transportation driver beside a truck" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 5" className="zoom" fallback={<HiringSign />} />
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
             <SectionHead n="04" label="Drivers" title={<>Drive new.<br />Get home.</>} />

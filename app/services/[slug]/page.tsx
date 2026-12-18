@@ -6,6 +6,7 @@ import Manifest from '@/components/Manifest'
 import PageHero from '@/components/PageHero'
 import Photo from '@/components/Photo'
 import Reveal from '@/components/Reveal'
+import { ReeferDisplay } from '@/components/Signs'
 import { pageMeta } from '@/lib/seo'
 import { SERVICES, serviceBySlug } from '@/lib/services'
 
@@ -28,7 +29,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero code={s.code} label={`Services / ${s.name}`} title={s.h1} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} accent={s.accent}>
+      <PageHero code={s.code} label={`Services / ${s.name}`} title={s.h1} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} photoPos={s.photoPos} accent={s.accent}>
         <Link href={`/brokers?equipment=${encodeURIComponent(s.name)}#quote`} className="btn btn-signal">Get a {s.name} Quote <Icon name="arrow" /></Link>
         <Link href="/contact" className="btn btn-line">Ask dispatch</Link>
       </PageHero>
@@ -50,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-5xl">Load sheet</h2>
             <Manifest className="mt-8" rows={s.manifest} />
             {s.slug === 'reefer' && (
-              <Photo name="reefer-unit-detail.jpg" alt="Close-up of a reefer unit temperature display" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 3" className="mt-8" />
+              <Photo name="reefer-unit-detail.jpg" alt="Close-up of a reefer unit temperature display" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 3" className="mt-8" fallback={<ReeferDisplay />} />
             )}
           </Reveal>
         </div>

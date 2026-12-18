@@ -25,6 +25,7 @@ const GALLERY = Array.from({ length: 8 }, (_, i) => `fleet-0${i + 1}.jpg`).filte
 // Asymmetric rhythm: wide, narrow / narrow, wide, …
 const SPAN = ['md:col-span-7', 'md:col-span-5', 'md:col-span-5', 'md:col-span-7']
 const RATIO = ['4 / 3', '1 / 1', '1 / 1', '4 / 3']
+const POS: Record<string, string> = { 'fleet-02.jpg': '55% 70%', 'fleet-03.jpg': '50% 55%' }
 
 export default function Fleet() {
   return (
@@ -56,10 +57,16 @@ export default function Fleet() {
         </div>
         <div className="wrap mt-16">
           <SectionHead n="02" label="Gallery" title="In the yard, on the road" />
-          <div className="mt-10 grid gap-4 md:grid-cols-12">
+          <div className="mt-10 grid gap-4 md:auto-rows-[26rem] md:grid-cols-12">
             {GALLERY.map((name, i) => (
-              <Reveal as="figure" key={name} className={SPAN[i % 4]}>
-                <Photo name={name} alt={ALTS[name] ?? `MSA Transportation fleet photo ${i + 1}`} sizes="(min-width: 768px) 60vw, 100vw" ratio={RATIO[i % 4]} className="zoom" />
+              <Reveal as="figure" key={name} className={`${SPAN[i % 4]} md:h-full`}>
+                <Photo
+                  name={name}
+                  alt={ALTS[name] ?? `MSA Transportation fleet photo ${i + 1}`}
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className={`zoom md:h-full ${RATIO[i % 4] === '1 / 1' ? 'aspect-square' : 'aspect-[4/3]'} md:aspect-auto`}
+                  position={POS[name]}
+                />
               </Reveal>
             ))}
           </div>

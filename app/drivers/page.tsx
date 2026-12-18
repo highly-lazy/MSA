@@ -5,6 +5,7 @@ import PageHero from '@/components/PageHero'
 import Photo from '@/components/Photo'
 import Ph from '@/components/Ph'
 import Reveal from '@/components/Reveal'
+import { GuideSign } from '@/components/Signs'
 import SectionHead from '@/components/SectionHead'
 import DriverForm from '@/components/forms/DriverForm'
 import { pageMeta } from '@/lib/seo'
@@ -67,7 +68,23 @@ export default function Drivers() {
                 </Reveal>
               ))}
             </ul>
-            <Photo name="fleet-cab-interior.jpg" alt="Inside the cab of a new MSA Transportation truck" sizes="(min-width: 1024px) 40vw, 100vw" ratio="16 / 10" className="mt-10" />
+            <Photo
+              name="fleet-cab-interior.jpg"
+              alt="Inside the cab of a new MSA Transportation truck"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              ratio="4 / 3"
+              className="mt-10"
+              fallback={
+                <GuideSign
+                  label="Highway sign: round trips, home to Fairless Hills, PA"
+                  caption="MSA · PLANNED ROUND TRIPS"
+                  rows={[
+                    { text: 'Round trips', sub: 'CONTRACTED LANES', arrow: '↗' },
+                    { text: 'Home', sub: 'FAIRLESS HILLS, PA', arrow: '←' },
+                  ]}
+                />
+              }
+            />
           </div>
         </div>
       </section>

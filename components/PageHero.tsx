@@ -9,6 +9,7 @@ export default function PageHero({
   lede,
   photo,
   photoAlt,
+  photoPos,
   children,
   accent,
 }: {
@@ -18,6 +19,7 @@ export default function PageHero({
   lede: React.ReactNode
   photo?: string
   photoAlt?: string
+  photoPos?: string
   children?: React.ReactNode
   accent?: 'cold'
 }) {
@@ -37,6 +39,7 @@ export default function PageHero({
           <Photo
             name={photo}
             alt={photoAlt ?? ''}
+            position={photoPos}
             sizes="(min-width: 768px) 42vw, 100vw"
             priority
             className="min-h-64 md:col-span-5 md:min-h-full"
