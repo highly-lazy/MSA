@@ -53,6 +53,13 @@ export const PLACEHOLDERS = {
 
 export const isPlaceholder = (v: string) => /\{\{.+\}\}/.test(v)
 
+// Unfilled placeholders are marked on the page in development only. On the
+// live site they are left out, so visitors never see "{{...}}".
+export const SHOW_PLACEHOLDERS = process.env.NODE_ENV !== 'production'
+
+// "{{TRUCK_COUNT}}" -> "New"; "12" -> "12, new"
+export const countNew = (v: string) => (isPlaceholder(v) ? 'New' : `${v}, new`)
+
 export const addressLine = (a: { street: string; city: string; state: string; zip: string }) =>
   `${isPlaceholder(a.street) ? '' : `${a.street}, `}${a.city}, ${a.state} ${a.zip}`
 

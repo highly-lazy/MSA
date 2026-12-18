@@ -25,7 +25,7 @@ export const SERVICES: Service[] = [
     description:
       'Asset-based dry van truckload from MSA Transportation Inc. — new trucks and trailers, experienced drivers, round trips and contracted lanes across the 48 contiguous states.',
     photo: 'equip-dryvan.jpg',
-    photoAlt: 'MSA Transportation dry van trailer',
+    photoAlt: 'MSA Transportation Volvo tractor, unit 999, with dry van trailer MSA3026',
     lede: 'Full truckload dry freight on our own trucks and trailers, run by drivers with years behind the wheel.',
     points: [
       'Full truckload, one shipper per trailer',
@@ -49,7 +49,7 @@ export const SERVICES: Service[] = [
     description:
       'Temperature-controlled reefer truckload from MSA Transportation Inc. New reefer trailers, experienced drivers and contracted lanes across the lower 48.',
     photo: 'equip-reefer.jpg',
-    photoAlt: 'MSA Transportation refrigerated trailer',
+    photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
     lede: 'Temperature-controlled freight in new reefer trailers. Tell us the set point and we run it to spec.',
     points: [
       'Continuous or cycle mode, set to your bill of lading',
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     description:
       'Power only from MSA Transportation Inc.: our tractor and experienced driver pull your preloaded or drop trailer, on spot moves or recurring lanes.',
     photo: 'equip-poweronly.jpg',
-    photoAlt: 'MSA Transportation tractor for power only moves',
+    photoAlt: 'New Volvo VNL tractor, front view',
     lede: 'Your trailer, our tractor and driver. For preloaded trailers, drop-and-hook programs and trailer repositioning.',
     points: [
       'Preloaded and drop trailers',
@@ -97,8 +97,8 @@ export const SERVICES: Service[] = [
     title: 'Dedicated Truckload Lanes for Brokers and Shippers',
     description:
       'MSA Transportation Inc. runs dedicated lanes contracted with large freight brokers, plus round trips from Fairless Hills, PA. Dry van, reefer and power only.',
-    photo: 'dock-loading.jpg',
-    photoAlt: 'Trailer backed into a loading dock',
+    photo: 'fleet-01.jpg',
+    photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
     lede: 'Most of our work is planned freight: lanes we run again and again for large freight brokers, built around round trips.',
     points: [
       'Lanes contracted with large freight brokers',

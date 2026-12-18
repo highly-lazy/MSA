@@ -29,6 +29,14 @@ Deploy: import the repo in Vercel (framework preset **Next.js**) and add the env
 
 ## Telegram
 
+### Quickest setup
+Put the token in `.env.local` as `TELEGRAM_BOT_TOKEN=…`, add the bot to your group and post a message there. Then run:
+
+```bash
+npm run telegram                      # lists chat IDs and topic IDs the bot can see
+npm run telegram -- send <chat> [topic] # sends a test message
+```
+
 ### Create the bot
 1. In Telegram, open **@BotFather** and send `/newbot`.
 2. Choose a name and a username ending in `bot`. BotFather replies with the token, which goes in `TELEGRAM_BOT_TOKEN`.
@@ -98,7 +106,9 @@ Add entries to `content/testimonials.json`:
 
 ## Photos
 
-Put the owner's photos in `public/images/` under these exact names, then redeploy. A missing file renders as a gray block labelled `PHOTO: <name>`.
+Put the owner's photos in `public/images/` under these exact names, then redeploy. A missing file renders as a plain asphalt plate (in development it is labelled `PHOTO: <name>`). The fleet gallery shows only the `fleet-0N.jpg` files that exist.
+
+Already in place (December 2026): units 033 and 999 and a new Volvo VNL. They fill the hero, the three equipment photos, `fleet-01` … `fleet-04` and `og-image.jpg`.
 
 `hero-truck-highway.jpg`, `hero-yard-wide.jpg`, `equip-dryvan.jpg`, `equip-reefer.jpg`, `equip-poweronly.jpg`, `reefer-unit-detail.jpg`, `fleet-cab-interior.jpg`, `fleet-01.jpg` … `fleet-08.jpg`, `driver-01.jpg`, `driver-02.jpg` (only with the drivers' written consent), `dock-loading.jpg`, `team-dispatch.jpg`, `og-image.jpg` (1200×630).
 
@@ -106,7 +116,7 @@ Until `og-image.jpg` exists, social previews use a generated text card served fr
 
 ## Placeholders and TODOs
 
-Fill these in `lib/site.ts`. Until then, each one shows on the page with a dashed yellow outline.
+Fill these in `lib/site.ts`. In development (`npm run dev`) each unfilled one shows with a dashed yellow outline. On the live site it is left out (the row is hidden, or neutral wording is used), so visitors never see `{{...}}`.
 
 | Placeholder | Where it shows |
 |---|---|

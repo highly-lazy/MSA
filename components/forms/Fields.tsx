@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useId } from 'react'
-import { PLACEHOLDERS, SMS } from '@/lib/site'
+import { isPlaceholder, PLACEHOLDERS, SHOW_PLACEHOLDERS, SMS } from '@/lib/site'
 import Icon from '../Icon'
 import Ph from '../Ph'
 import type { Values } from './useLeadForm'
@@ -155,11 +155,20 @@ export function FormError({ message }: { message: string }) {
   )
 }
 
-export function Success({ who, type }: { who: string; type: string }) {
+export function Success({ who, type, refId }: { who: string; type: string; refId?: string }) {
+  const hours = PLACEHOLDERS.RESPONSE_HOURS
   return (
     <div role="status" className="border-2 border-asphalt bg-paper p-8">
-      <p className="label text-concrete-dark">{type} · received</p>
-      <h3 className="mt-3 text-4xl">Thanks — {who} will contact you within <Ph v={PLACEHOLDERS.RESPONSE_HOURS} /> business hours.</h3>
+      <p className="label text-concrete-dark">
+        {type} · received{refId && <> · ref <span className="text-asphalt">{refId}</span></>}
+      </p>
+      <h3 className="mt-3 text-4xl">
+        {isPlaceholder(hours) && !SHOW_PLACEHOLDERS ? (
+          <>Thanks — {who} will be in touch shortly.</>
+        ) : (
+          <>Thanks — {who} will contact you within <Ph v={hours} /> business hours.</>
+        )}
+      </h3>
       <div className="lane mt-6 w-32" aria-hidden="true" />
       <p className="mt-6">Need us sooner? Call <a className="font-semibold underline" href="tel:+12672517878">(267) 251-7878</a>.</p>
     </div>

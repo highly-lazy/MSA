@@ -7,7 +7,7 @@ import { useLeadForm } from './useLeadForm'
 
 export default function GeneralForm() {
   const f = useLeadForm('GENERAL', { name: '', email: '', phone: '', subject: 'General', message: '', smsConsent: false })
-  if (f.status === 'sent') return <Success who="our team" type="Message" />
+  if (f.status === 'sent') return <Success who="our team" type="Message" refId={f.ref} />
   const p = { values: f.values, errors: f.errors, set: f.set }
 
   return (

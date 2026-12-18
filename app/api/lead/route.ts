@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { emailLead } from '@/lib/leads/fallback'
-import { formatLead, HEADERS, toPlainText, type LeadContext } from '@/lib/leads/format'
+import { formatLead, HEADERS, leadId, toPlainText, type LeadContext } from '@/lib/leads/format'
 import { rateLimited } from '@/lib/leads/rateLimit'
 import { metaSchema, validateLead } from '@/lib/leads/schema'
 import { sendToTelegram } from '@/lib/leads/telegram'
@@ -17,7 +17,7 @@ const decode = (v: string | null) => {
   }
 }
 
-function context(req: NextRequest, meta: ReturnType<typeof metaSchema.parse>): LeadContext {
+function context(req: NextRequest, meta: ReturnType<typeof metaSchema.parse>, id: string): LeadContext {
   const h = req.headers
   const ipLocation =
     [decode(h.get('x-vercel-ip-city')), h.get('x-vercel-ip-country-region'), h.get('x-vercel-ip-country')]
@@ -25,6 +25,7 @@ function context(req: NextRequest, meta: ReturnType<typeof metaSchema.parse>): L
       .join(', ') || 'unknown (not on Vercel)'
   const ua = h.get('user-agent') || ''
   return {
+    id,
     ipLocation,
     pageUrl: meta.pageUrl,
     referrer: meta.referrer,
@@ -69,18 +70,19 @@ export async function POST(req: NextRequest) {
   }
 
   const lead = result.lead
-  const text = formatLead(lead, context(req, meta.data))
+  const id = leadId(lead.type)
+  const { text, buttons } = formatLead(lead, context(req, meta.data, id))
 
   try {
-    await sendToTelegram(text, lead.type)
-    return NextResponse.json({ ok: true })
+    await sendToTelegram(text, lead.type, buttons)
+    return NextResponse.json({ ok: true, id })
   } catch (tgError) {
     console.error('[lead] Telegram failed twice, trying email fallback:', (tgError as Error).message)
   }
 
   try {
-    await emailLead(`${HEADERS[lead.type].replace(/^\S+\s/, '')} (Telegram failed)`, toPlainText(text))
-    return NextResponse.json({ ok: true })
+    await emailLead(`${HEADERS[lead.type].replace(/^\S+\s/, '')} ${id} (Telegram failed)`, toPlainText(text))
+    return NextResponse.json({ ok: true, id })
   } catch (mailError) {
     // Last resort: the lead is in the logs, and the visitor is told to call.
     console.error('[lead] Email fallback failed:', (mailError as Error).message)

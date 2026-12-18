@@ -15,20 +15,31 @@ type Props = {
   className?: string
   /** CSS aspect ratio of the frame, e.g. "4 / 3". Omit when the parent sets the height. */
   ratio?: string
+  /** object-position of the photo, e.g. '70% 50%' */
+  position?: string
 }
 
-export default function Photo({ name, alt, sizes, priority, className = '', ratio }: Props) {
+export default function Photo({ name, alt, sizes, priority, className = '', ratio, position }: Props) {
   const style = ratio ? { aspectRatio: ratio } : undefined
   if (!hasImage(name)) {
+    // Development: say which file is missing. Live site: a plain asphalt plate
+    // with a lane stripe, so nothing looks broken while photos are pending.
+    const dev = process.env.NODE_ENV !== 'production'
     return (
       <div
         role="img"
         aria-label={alt}
         style={style}
-        className={`relative flex items-start overflow-hidden bg-[#2b2f33] ${className}`}
+        className={`relative flex items-start overflow-hidden bg-[#24282c] ${className}`}
       >
-        <div className="absolute inset-0 opacity-30 [background:repeating-linear-gradient(135deg,transparent_0_22px,#3a3f44_22px_23px)]" />
-        <span className="label relative m-3 bg-asphalt px-2 py-1 text-concrete-light">PHOTO: {name}</span>
+        <div className="absolute inset-0 opacity-40 [background:repeating-linear-gradient(135deg,transparent_0_22px,#30353a_22px_23px)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgb(245_184_0/0.07),transparent_60%)]" />
+        {dev ? (
+          <span className="label relative m-3 bg-asphalt px-2 py-1 text-concrete-light">PHOTO: {name}</span>
+        ) : (
+          <span className="label absolute bottom-4 left-4 text-[0.65rem] text-concrete">MSA · TRANSPORTATION</span>
+        )}
+        <span className="lane absolute inset-x-0 bottom-0 h-[3px] opacity-60" aria-hidden="true" />
       </div>
     )
   }
@@ -41,6 +52,7 @@ export default function Photo({ name, alt, sizes, priority, className = '', rati
         sizes={sizes}
         priority={priority}
         className="object-cover"
+        style={position ? { objectPosition: position } : undefined}
       />
     </div>
   )

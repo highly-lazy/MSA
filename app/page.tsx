@@ -10,7 +10,7 @@ import Snow from '@/components/Snow'
 import Testimonials from '@/components/Testimonials'
 import TrustStrip from '@/components/TrustStrip'
 import { SERVICES } from '@/lib/services'
-import { COMPANY, PLACEHOLDERS } from '@/lib/site'
+import { COMPANY, countNew, PLACEHOLDERS } from '@/lib/site'
 
 export default function Home() {
   const equipment = SERVICES.filter((s) => s.slug !== 'dedicated-lanes')
@@ -20,13 +20,15 @@ export default function Home() {
       <section className="on-dark relative isolate flex min-h-[min(88svh,58rem)] flex-col justify-end overflow-hidden bg-asphalt text-paper">
         <Photo
           name="hero-truck-highway.jpg"
-          alt="MSA Transportation tractor-trailer on the highway at golden hour"
+          alt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
           sizes="100vw"
           priority
+          position="68% 55%"
           className="!absolute inset-0 -z-10"
         />
         <Snow />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(17_19_21/0.15)_0%,rgb(17_19_21/0.35)_45%,rgb(17_19_21/0.92)_100%)]" aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(17_19_21/0.85)_0%,rgb(17_19_21/0.55)_38%,transparent_68%)]" aria-hidden="true" />
         <div className="wrap relative pb-10 pt-24 md:pb-12">
           <p className="rise rise-1 label text-paper/80"><span className="text-signal">MSA-01</span> / Asset-based truckload carrier · Fairless Hills, PA</p>
           <h1 className="mt-5 max-w-5xl text-[3.6rem] leading-[0.9] sm:text-8xl lg:text-[7.25rem]">
@@ -47,7 +49,7 @@ export default function Home() {
             ['Equipment', 'DV · RF · PO'],
             ['Coverage', '48 states'],
             ['Yard', 'Fairless Hills, PA'],
-            ['USDOT', COMPANY.usdot],
+            ['Office', 'Jamison, PA'],
           ].map(([k, v]) => (
             <div key={k} className="py-4 pr-4">
               <dt className="label text-paper/60">{k}</dt>
@@ -126,15 +128,15 @@ export default function Home() {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-12">
           <Reveal className="md:col-span-8">
-            <Photo name="hero-yard-wide.jpg" alt="MSA Transportation units lined up at the Fairless Hills yard" sizes="(min-width: 768px) 66vw, 100vw" ratio="16 / 9" className="zoom" />
+            <Photo name="fleet-04.jpg" alt="MSA Transportation unit 033, a new Volvo VNL, with a refrigerated trailer" sizes="(min-width: 768px) 66vw, 100vw" ratio="16 / 9" className="zoom" />
           </Reveal>
           <Reveal className="wrap md:col-span-4 md:pl-0">
             <Photo name="fleet-cab-interior.jpg" alt="Interior of a new MSA Transportation truck cab" sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" />
             <Manifest
               className="mt-6"
               rows={[
-                ['Tractors', `${PLACEHOLDERS.TRUCK_COUNT}, new`],
-                ['Trailers', `${PLACEHOLDERS.TRAILER_COUNT}, new`],
+                ['Tractors', countNew(PLACEHOLDERS.TRUCK_COUNT)],
+                ['Trailers', countNew(PLACEHOLDERS.TRAILER_COUNT)],
                 ['Types', 'Dry van · Reefer'],
                 ['Home base', 'Fairless Hills, PA'],
               ]}

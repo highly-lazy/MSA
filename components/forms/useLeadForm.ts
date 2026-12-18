@@ -12,6 +12,7 @@ export function useLeadForm(type: LeadType, initial: Values) {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
+  const [ref, setRef] = useState('')
   const [token, setToken] = useState('')
   const [resetKey, setResetKey] = useState(0)
 
@@ -53,8 +54,9 @@ export function useLeadForm(type: LeadType, initial: Values) {
           utmCampaign: a.utmCampaign,
         }),
       })
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: FieldErrors }
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string; errors?: FieldErrors }
       if (res.ok && data.ok) {
+        setRef(data.id || '')
         setStatus('sent')
         trackLead(type)
         return
@@ -73,5 +75,5 @@ export function useLeadForm(type: LeadType, initial: Values) {
     setResetKey((k) => k + 1)
   }
 
-  return { values, set, errors, status, message, onSubmit, setToken, resetKey }
+  return { values, set, errors, status, message, ref, onSubmit, setToken, resetKey }
 }

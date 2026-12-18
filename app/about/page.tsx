@@ -25,8 +25,8 @@ export default function About() {
         label="About"
         title={<>Two addresses.<br />One dispatch.</>}
         lede="MSA Transportation Inc. is an asset-based truckload carrier. We plan freight from our office in Jamison, PA and run it out of our yard in Fairless Hills, PA."
-        photo="team-dispatch.jpg"
-        photoAlt="MSA Transportation dispatch office in Jamison, Pennsylvania"
+        photo="fleet-01.jpg"
+        photoAlt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
       />
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-14 md:grid-cols-12">

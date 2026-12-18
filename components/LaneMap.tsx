@@ -54,8 +54,9 @@ export default function LaneMap({ className = '' }: { className?: string }) {
           <circle className="ping" cx={ORIGIN.x} cy={ORIGIN.y} r="12" fill="none" stroke="#f5b800" strokeWidth="2" />
           <circle cx={ORIGIN.x} cy={ORIGIN.y} r="11" fill="#f5b800" />
           <circle cx={ORIGIN.x} cy={ORIGIN.y} r="20" fill="none" stroke="#f5b800" strokeWidth="1.5" />
-          <text x={ORIGIN.x + 26} y={ORIGIN.y + 46} textAnchor="start" fill="#f5b800" fontFamily="var(--font-mono)" fontSize="14" letterSpacing="1.2">
-            FAIRLESS HILLS, PA
+          <text x={ORIGIN.x + 26} y={ORIGIN.y + 44} textAnchor="start" fill="#f5b800" fontFamily="var(--font-mono)" fontSize="14" letterSpacing="1.2">
+            <tspan x={ORIGIN.x + 26}>FAIRLESS HILLS</tspan>
+            <tspan x={ORIGIN.x + 26} dy="18">PA · YARD</tspan>
           </text>
         </svg>
         <figcaption className="label mt-3 text-concrete-light">Schematic · not to scale · coverage: 48 contiguous states</figcaption>

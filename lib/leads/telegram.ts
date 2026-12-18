@@ -14,27 +14,36 @@ export function telegramTarget(type: LeadType): { chat_id: string; message_threa
   return chat ? { chat_id: chat } : null
 }
 
-async function sendOnce(text: string, type: LeadType) {
+type Button = { text: string; url: string }
+
+async function sendOnce(text: string, type: LeadType, buttons: Button[]) {
   const token = process.env.TELEGRAM_BOT_TOKEN
   const target = telegramTarget(type)
   if (!token || !target) throw new Error(`Telegram not configured for ${type}`)
   const res = await fetch(`${process.env.TELEGRAM_API_BASE || 'https://api.telegram.org'}/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...target, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+    body: JSON.stringify({
+      ...target,
+      text,
+      parse_mode: 'HTML',
+      link_preview_options: { is_disabled: true },
+      ...(buttons.length ? { reply_markup: { inline_keyboard: buttons.map((b) => [b]) } } : {}),
+    }),
     signal: AbortSignal.timeout(8000),
   })
   const data = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string }
   if (!res.ok || !data.ok) throw new Error(`Telegram ${res.status}: ${data.description ?? 'unknown error'}`)
 }
 
-// One retry, as the brief asks. Throws the last error if both attempts fail.
-export async function sendToTelegram(text: string, type: LeadType) {
+// One retry, as the brief asks. The retry goes without buttons, so a rejected
+// button can never cost a lead. Throws the last error if both attempts fail.
+export async function sendToTelegram(text: string, type: LeadType, buttons: Button[] = []) {
   try {
-    await sendOnce(text, type)
+    await sendOnce(text, type, buttons)
   } catch (first) {
     console.error('[lead] Telegram attempt 1 failed:', (first as Error).message)
     await new Promise((r) => setTimeout(r, 600))
-    await sendOnce(text, type)
+    await sendOnce(text, type, [])
   }
 }

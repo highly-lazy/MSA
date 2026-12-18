@@ -26,8 +26,8 @@ export default function Brokers() {
         label="For brokers & shippers"
         title={<>Set us up.<br />Send the lane.</>}
         lede="An asset-based carrier with its own new trucks and trailers. We run contracted lanes for large freight brokers and take spot freight that fits our round trips."
-        photo="dock-loading.jpg"
-        photoAlt="MSA Transportation trailer backed into a loading dock"
+        photo="fleet-02.jpg"
+        photoAlt="MSA Transportation unit 999 with dry van trailer MSA3026"
       >
         <a href="#quote" className="btn btn-signal">Get a Quote <Icon name="arrow" /></a>
         <a href={packet} className="btn btn-line">Request carrier packet</a>

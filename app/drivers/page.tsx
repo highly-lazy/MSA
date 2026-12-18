@@ -8,7 +8,7 @@ import Reveal from '@/components/Reveal'
 import SectionHead from '@/components/SectionHead'
 import DriverForm from '@/components/forms/DriverForm'
 import { pageMeta } from '@/lib/seo'
-import { COMPANY, PLACEHOLDERS } from '@/lib/site'
+import { COMPANY, isPlaceholder, PLACEHOLDERS, SHOW_PLACEHOLDERS } from '@/lib/site'
 
 export const metadata = pageMeta({
   title: 'CDL-A Truck Driver Jobs — Drive for MSA Transportation',
@@ -25,8 +25,8 @@ export default function Drivers() {
         label="Drive for MSA"
         title={<>Drive new.<br />Run planned.</>}
         lede="We hire experienced CDL-A drivers. New trucks and trailers, round trips and contracted lanes out of Fairless Hills, PA."
-        photo="driver-02.jpg"
-        photoAlt="MSA Transportation driver in the cab"
+        photo="fleet-04.jpg"
+        photoAlt="MSA Transportation unit 033, a new Volvo VNL"
       >
         <a href="#apply" className="btn btn-signal">Apply now <Icon name="arrow" /></a>
         <a href={COMPANY.phoneHref} className="btn btn-line">Call {COMPANY.phone}</a>
@@ -53,7 +53,11 @@ export default function Drivers() {
             <ul className="mt-8 border-t-2 border-asphalt">
               {[
                 <>Valid Class A CDL</>,
-                <>At least <Ph v={PLACEHOLDERS.MIN_EXPERIENCE} /> years of CDL-A experience</>,
+                isPlaceholder(PLACEHOLDERS.MIN_EXPERIENCE) && !SHOW_PLACEHOLDERS ? (
+                  <>Verifiable CDL-A driving experience</>
+                ) : (
+                  <>At least <Ph v={PLACEHOLDERS.MIN_EXPERIENCE} /> years of CDL-A experience</>
+                ),
                 <>Current DOT medical card</>,
                 <>Driving record and background reviewed as federal rules require</>,
               ].map((r, i) => (

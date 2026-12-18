@@ -21,7 +21,7 @@ export default function ShipperForm() {
     if (eq && (EQUIPMENT as readonly string[]).includes(eq)) set('equipment', eq)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  if (f.status === 'sent') return <Success who="dispatch" type="Quote request" />
+  if (f.status === 'sent') return <Success who="dispatch" type="Quote request" refId={f.ref} />
   const p = { values: f.values, errors: f.errors, set: f.set }
   const v = f.values
   const from = [v.pickupCity, v.pickupState].filter(Boolean).join(', ') || 'ORIGIN'
