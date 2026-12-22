@@ -11,3 +11,7 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Original camera files; the site serves the converted public/videos/*.mp4
+public/videos/*.MOV
+public/videos/*.mov

@@ -96,24 +96,23 @@ export default function Fleet() {
       {hasVideo && (
         <section className="on-dark bg-asphalt py-20 text-paper md:py-28">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-6">
               <SectionHead dark label="Safety" title={<>Pre-trip<br />inspection</>} />
-              <p className="mt-6 text-lg text-paper/80">
-                Before every trip our drivers walk the truck and trailer: brakes, tires, lights, coupling and the reefer unit. Here is what that looks like.
+              <p className="mt-6 max-w-lg text-lg text-paper/80">
+                Before every trip our drivers walk the truck and trailer: engine bay, steering, tires, brakes, lights, coupling and the trailer itself. This is one of those walk-arounds, start to finish.
               </p>
             </div>
-            <figure className="lg:col-span-8">
+            <figure className="mx-auto w-full max-w-sm lg:col-span-5 lg:col-start-8">
               <video
-                className="aspect-video w-full bg-black"
+                className="aspect-[29/53] w-full bg-black"
                 controls
-                muted
                 playsInline
                 preload="none"
                 poster={hasPoster ? '/videos/pti-poster.jpg' : undefined}
               >
                 <source src="/videos/pti.mp4" type="video/mp4" />
               </video>
-              <figcaption className="mt-3 text-sm text-concrete-light">Pre-trip inspection by an MSA Transportation driver.</figcaption>
+              <figcaption className="mt-3 text-sm text-concrete-light">Pre-trip inspection by an MSA Transportation driver · 4:44</figcaption>
             </figure>
           </div>
         </section>
