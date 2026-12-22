@@ -12,6 +12,8 @@ export type Service = {
   photoAlt: string
   /** object-position so the truck stays in frame when cropped */
   photoPos?: string
+  /** Hero frame shape; '3 / 4' for portrait photos. */
+  photoRatio?: string
   lede: string
   points: string[]
   manifest: [string, string][]
@@ -28,6 +30,7 @@ export const SERVICES: Service[] = [
     description:
       'Asset-based dry van truckload from MSA Transportation Inc. — new trucks and trailers, experienced drivers, round trips and contracted lanes across the 48 contiguous states.',
     photo: 'equip-dryvan.jpg',
+    photoRatio: '3 / 4',
     photoPos: '55% 72%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 999, with dry van trailer MSA3026',
     lede: 'Full truckload dry freight on our own trucks and trailers, run by drivers with years behind the wheel.',
@@ -79,6 +82,7 @@ export const SERVICES: Service[] = [
     description:
       'Power only from MSA Transportation Inc.: our tractor and experienced driver pull your preloaded or drop trailer, on spot moves or recurring lanes.',
     photo: 'equip-poweronly.jpg',
+    photoRatio: '3 / 4',
     photoPos: '50% 55%',
     photoAlt: 'New Volvo VNL tractor, front view',
     lede: 'Your trailer, our tractor and driver. For preloaded trailers, drop-and-hook programs and trailer repositioning.',

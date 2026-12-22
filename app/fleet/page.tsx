@@ -42,7 +42,8 @@ export default function Fleet() {
         lede="We run new equipment because it breaks down less, passes inspection and keeps good drivers. All of it dispatched from one yard in Fairless Hills, PA."
         photo="fleet-03.jpg"
         photoAlt="New Volvo VNL tractor, front view"
-        photoPos="50% 60%"
+        photoRatio="3 / 4"
+        photoPos="50% 50%"
       />
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-12 md:grid-cols-12">
