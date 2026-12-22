@@ -26,8 +26,11 @@ export const EQUIPMENT = ['Dry Van', 'Reefer', 'Power Only'] as const
 export const ROLES = ['Shipper', 'Broker', '3PL'] as const
 export const LANE_TYPES = ['One-time load', 'Recurring lane'] as const
 export const CDL_CLASSES = ['Class A', 'Class B', 'Learner permit'] as const
-export const EXPERIENCE = ['Less than 1 year', '1-2 years', '3-5 years', '6-10 years', '10+ years'] as const
+export const EXPERIENCE = ['No experience (need training)', 'Less than 1 year', '1-2 years', '3-5 years', '6-10 years', '10+ years'] as const
 export const RUNS = ['Round trip', 'Regional', 'OTR'] as const
+export const DRIVE_MODES = ['Solo', 'Team'] as const
+export const PAY_TYPES = ['Per mile', 'Percentage of gross', 'Not sure yet'] as const
+export const CDL_TYPES = ['Domiciled', 'Non-domiciled'] as const
 export const SUBJECTS = ['General', 'Partnership', 'Billing', 'Other'] as const
 
 export const shipperSchema = z
@@ -73,6 +76,9 @@ export const driverSchema = z
     experience: z.enum(EXPERIENCE, { message: 'Choose your experience' }),
     reeferExperience: yesNo,
     preferredRun: z.enum(RUNS),
+    driveMode: z.enum(DRIVE_MODES),
+    payType: z.enum(PAY_TYPES),
+    cdlType: z.enum(CDL_TYPES),
     violations: yesNo,
     violationNotes: opt(800),
     startDate: opt(20),

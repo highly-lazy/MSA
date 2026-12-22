@@ -38,7 +38,7 @@ export default function PageHero({
     <section className="on-dark relative isolate overflow-hidden bg-asphalt text-paper">
       <Snow density={45} />
       <div className="wrap relative z-[1] grid items-center md:grid-cols-12 md:gap-x-10">
-        <div className={`py-14 md:py-24 ${side ? 'md:col-span-7' : 'md:col-span-12'}`}>
+        <div className={`py-14 md:py-20 ${side ? 'md:col-span-6' : 'md:col-span-12'}`}>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-concrete-light">
               <li><Link href="/" className="hover:text-paper">Home</Link></li>
@@ -54,15 +54,15 @@ export default function PageHero({
               </li>
             </ol>
           </nav>
-          <h1 className="rise rise-1 mt-5 text-6xl sm:text-7xl lg:text-8xl">{title}</h1>
+          <h1 className="rise rise-1 mt-5 text-6xl sm:text-7xl xl:text-8xl">{title}</h1>
           <p className="mt-6 max-w-xl text-lg text-paper/80">{lede}</p>
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {side && (
           // Photo or drawn panel, framed inside the page margins in its own shape.
-          <div className="flex justify-center pb-12 md:col-span-5 md:justify-end md:py-14">
+          <div className="pb-12 md:col-span-6 md:py-16">
             {media ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden ring-1 ring-white/10 md:aspect-square lg:aspect-[4/3]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden ring-1 ring-white/10">
                 <div className="absolute inset-0">{media}</div>
               </div>
             ) : (
@@ -70,10 +70,10 @@ export default function PageHero({
                 name={photo!}
                 alt={photoAlt ?? ''}
                 position={photoPos}
-                ratio={photoRatio}
-                sizes="(min-width: 768px) 40vw, 100vw"
+                ratio={portrait ? '1 / 1' : '4 / 3'}
+                sizes="(min-width: 768px) 48vw, 100vw"
                 priority
-                className={`w-full ring-1 ring-white/10 ${portrait ? 'max-w-sm' : ''}`}
+                className="w-full ring-1 ring-white/10 shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
               />
             )}
           </div>

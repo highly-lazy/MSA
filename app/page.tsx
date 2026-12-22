@@ -11,6 +11,7 @@ import Snow from '@/components/Snow'
 import Testimonials from '@/components/Testimonials'
 import TrustStrip from '@/components/TrustStrip'
 import { SERVICES } from '@/lib/services'
+import { PAY_SUMMARY } from '@/lib/driverPay'
 import { COMPANY, countNew, PLACEHOLDERS } from '@/lib/site'
 
 export default function Home() {
@@ -20,8 +21,8 @@ export default function Home() {
       {/* HERO — text left, the whole truck right */}
       <section className="on-dark relative isolate overflow-hidden bg-asphalt text-paper">
         <Snow />
-        <div className="grid lg:grid-cols-12">
-          <div className="wrap py-14 md:py-20 lg:col-span-6 lg:mr-0 lg:max-w-none lg:py-24 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]">
+        <div className="wrap grid items-center lg:grid-cols-12 lg:gap-x-12">
+          <div className="py-14 md:py-20 lg:col-span-6">
             <p className="rise rise-1 label text-sky">Asset-based truckload carrier · Fairless Hills, PA</p>
             <h1 className="rise rise-2 mt-5 text-[3.4rem] leading-[0.92] sm:text-7xl xl:text-[5.5rem]">
               Dry van, reefer and power&nbsp;only
@@ -34,14 +35,15 @@ export default function Home() {
               <Link href="/drivers#apply" className="btn btn-line">Drive for MSA</Link>
             </div>
           </div>
-          <div className="relative aspect-[4/3] lg:col-span-6 lg:aspect-auto lg:min-h-[34rem]">
+          <div className="pb-12 lg:col-span-6 lg:py-16">
             <Photo
               name="hero-truck-highway.jpg"
               alt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 48vw, 100vw"
               priority
+              ratio="4 / 3"
               position="50% 62%"
-              className="!absolute inset-0"
+              className="w-full ring-1 ring-white/10 shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
             />
           </div>
         </div>
@@ -150,20 +152,21 @@ export default function Home() {
           <div className="md:col-span-6 md:col-start-7">
             <SectionHead label="Drivers" title={<>CDL-A driving<br />jobs</>} />
             <p className="mt-6 text-lg text-asphalt/80">
-              Our drivers have many years on the road, and we keep it that way: new equipment, planned round trips and a dispatcher who picks up the phone.
+              Paid per mile or by percentage, solo or team. New to trucking? We train you and put you in a truck. Use the pay calculator to see what you could earn.
             </p>
             <Manifest
               className="mt-8"
               rows={[
-                ['Pay', PLACEHOLDERS.DRIVER_PAY],
-                ['Home time', PLACEHOLDERS.HOME_TIME],
+                ['Pay', PAY_SUMMARY],
+                ['Solo / team', 'Both'],
+                ['No experience', 'We train you'],
                 ['Equipment', 'New trucks and trailers'],
                 ['Runs', 'Round trips · Regional · OTR'],
               ]}
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/drivers#apply" className="btn btn-ink">Apply now <Icon name="arrow" /></Link>
-              <Link href="/drivers" className="btn btn-line">Driver details</Link>
+              <Link href="/drivers#pay" className="btn btn-line">Pay calculator</Link>
             </div>
           </div>
         </div>

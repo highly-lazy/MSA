@@ -114,8 +114,8 @@ function shipper(l: ShipperLead): { top: string[]; body: string[]; entered: stri
 function driver(l: DriverLead) {
   const home = place(l.homeCity, l.homeState, l.homeZip)
   return {
-    tags: ['#driver', tag(l.cdlClass), `#home_${l.homeState}`, ...(l.reeferExperience === 'Yes' ? ['#reefer_exp'] : []), ...(l.violations === 'Yes' ? ['#check_record'] : [])],
-    top: [`🚛 <b>${esc(l.name)}</b> · ${esc(l.cdlClass)} · ${esc(l.experience)}`],
+    tags: ['#driver', tag(l.cdlClass), tag(l.driveMode), `#home_${l.homeState}`, ...(l.experience.startsWith('No experience') ? ['#training'] : []), ...(l.reeferExperience === 'Yes' ? ['#reefer_exp'] : []), ...(l.violations === 'Yes' ? ['#check_record'] : [])],
+    top: [`🚛 <b>${esc(l.name)}</b> · ${esc(l.cdlClass)} · ${esc(l.experience)} · ${esc(l.driveMode)}`],
     entered: home,
     body: [
       section('👤 CONTACT', [
@@ -126,9 +126,12 @@ function driver(l: DriverLead) {
       ]),
       section('🪪 EXPERIENCE', [
         ['CDL', l.cdlClass],
+        ['CDL type', l.cdlType],
         ['CDL-A experience', l.experience],
         ['Reefer experience', l.reeferExperience],
         ['Preferred run', l.preferredRun],
+        ['Solo / team', l.driveMode],
+        ['Pay preference', l.payType],
         ['Accidents/violations (3 yrs)', l.violations],
         ['Details', l.violationNotes],
         ['Earliest start', l.startDate],

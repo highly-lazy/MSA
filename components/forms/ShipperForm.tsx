@@ -39,7 +39,7 @@ export default function ShipperForm() {
       </div>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="label mb-4 text-concrete-dark">A · Contact</legend>
+        <legend className="label mb-4 text-concrete-dark">Contact</legend>
         <Input {...p} name="company" label="Company name" required autoComplete="organization" />
         <Input {...p} name="name" label="Contact name" required autoComplete="name" />
         <Input {...p} name="email" label="Email" type="email" required autoComplete="email" />
@@ -49,7 +49,7 @@ export default function ShipperForm() {
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-6">
-        <legend className="label mb-4 text-concrete-dark">B · Lane</legend>
+        <legend className="label mb-4 text-concrete-dark">Lane</legend>
         <Input {...p} name="pickupCity" label="Pickup city" required className="sm:col-span-3" />
         <Input {...p} name="pickupState" label="State" required maxLength={2} placeholder="PA" className="sm:col-span-1" autoCapitalize="characters" />
         <Input {...p} name="pickupZip" label="ZIP" required inputMode="numeric" maxLength={10} className="sm:col-span-2 font-mono" />
@@ -59,7 +59,7 @@ export default function ShipperForm() {
       </fieldset>
 
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="label mb-4 text-concrete-dark">C · Load</legend>
+        <legend className="label mb-4 text-concrete-dark">Load</legend>
         <Input {...p} name="pickupDate" label="Pickup date" type="date" min={today()} />
         <Input {...p} name="weight" label="Weight (lbs)" inputMode="numeric" placeholder="42,000" />
         <Input {...p} name="commodity" label="Commodity" />

@@ -43,7 +43,7 @@ export default function Fleet() {
         photo="fleet-03.jpg"
         photoAlt="New Volvo VNL tractor, front view"
         photoRatio="3 / 4"
-        photoPos="50% 50%"
+        photoPos="50% 38%"
       />
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-12 md:grid-cols-12">
