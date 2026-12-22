@@ -379,3 +379,13 @@ html.xmas .lane-xmas.lane-move { animation-name: lane-move-xmas; animation-durat
 @media (prefers-reduced-motion: reduce) {
   .bulb { animation: none; }
 }
+
+/* Hero photo entrance (components/HeroMedia.tsx): the photo wipes in from the
+   left while it settles from a slight zoom; frame and tag follow. */
+@keyframes hero-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+.hero-reveal { animation: hero-wipe 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both; }
+.hero-zoom > img { animation: hero-settle 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hero-media:hover .hero-zoom > img { transform: scale(1.04); }
+.hero-frame { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s both; }
+.hero-tag { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 1s both; }

@@ -43,6 +43,7 @@ export default function Fleet() {
         photo="fleet-03.jpg"
         photoAlt="New Volvo VNL tractor, front view"
         photoRatio="3 / 4"
+        photoTag="New Volvo VNL tractor"
         photoPos="50% 38%"
       />
       <section className="py-20 md:py-28">

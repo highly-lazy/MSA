@@ -14,6 +14,8 @@ export type Service = {
   photoPos?: string
   /** Hero frame shape; '3 / 4' for portrait photos. */
   photoRatio?: string
+  /** Caption on the hero photo. */
+  photoTag?: string
   lede: string
   points: string[]
   manifest: [string, string][]
@@ -30,6 +32,7 @@ export const SERVICES: Service[] = [
     description:
       'Asset-based dry van truckload from MSA Transportation Inc. — new trucks and trailers, experienced drivers, round trips and contracted lanes across the 48 contiguous states.',
     photo: 'equip-dryvan.jpg',
+    photoTag: 'Unit 999 · 53 ft dry van',
     photoRatio: '3 / 4',
     photoPos: '55% 72%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 999, with dry van trailer MSA3026',
@@ -58,6 +61,7 @@ export const SERVICES: Service[] = [
     description:
       'Temperature-controlled reefer truckload from MSA Transportation Inc. New reefer trailers, experienced drivers and contracted lanes across the lower 48.',
     photo: 'equip-reefer.jpg',
+    photoTag: 'Unit 033 · 53 ft reefer',
     photoPos: '42% 60%',
     photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
     lede: 'Temperature-controlled freight in new reefer trailers. Tell us the set point and we run it to spec.',
@@ -85,6 +89,7 @@ export const SERVICES: Service[] = [
     description:
       'Power only from MSA Transportation Inc.: our tractor and experienced driver pull your preloaded or drop trailer, on spot moves or recurring lanes.',
     photo: 'equip-poweronly.jpg',
+    photoTag: 'New Volvo VNL tractor',
     photoRatio: '3 / 4',
     photoPos: '50% 55%',
     photoAlt: 'New Volvo VNL tractor, front view',

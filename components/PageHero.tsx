@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Photo from './Photo'
+import HeroMedia from './HeroMedia'
 import Snow from './Snow'
 
 // Inner-page hero: text left; a photo or a drawn panel (media) on the right.
@@ -12,6 +12,7 @@ export default function PageHero({
   photoAlt,
   photoPos,
   photoRatio = '4 / 3',
+  photoTag,
   media,
   children,
 }: {
@@ -28,6 +29,8 @@ export default function PageHero({
   photoPos?: string
   /** Frame shape of the photo, e.g. '3 / 4' for a portrait shot. Default 4 / 3. */
   photoRatio?: string
+  /** Short caption on the photo. */
+  photoTag?: string
   media?: React.ReactNode
   children?: React.ReactNode
   accent?: 'cold'
@@ -59,22 +62,11 @@ export default function PageHero({
           {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
         </div>
         {side && (
-          // Photo or drawn panel, framed inside the page margins in its own shape.
-          <div className="pb-12 md:col-span-6 md:py-16">
+          <div className="pb-14 pr-4 md:col-span-6 md:py-16 md:pr-6">
             {media ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden ring-1 ring-white/10">
-                <div className="absolute inset-0">{media}</div>
-              </div>
+              <HeroMedia>{media}</HeroMedia>
             ) : (
-              <Photo
-                name={photo!}
-                alt={photoAlt ?? ''}
-                position={photoPos}
-                ratio={portrait ? '1 / 1' : '4 / 3'}
-                sizes="(min-width: 768px) 48vw, 100vw"
-                priority
-                className="w-full ring-1 ring-white/10 shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
-              />
+              <HeroMedia name={photo} alt={photoAlt} position={photoPos} portrait={portrait} tag={photoTag} />
             )}
           </div>
         )}

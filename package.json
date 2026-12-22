@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
+    "blur": "node scripts/blur.mjs",
     "telegram": "node scripts/telegram-setup.mjs"
   },
   "dependencies": {

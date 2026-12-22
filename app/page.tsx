@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
+import HeroMedia from '@/components/HeroMedia'
 import Icon from '@/components/Icon'
 import LaneMap from '@/components/LaneMap'
 import Manifest from '@/components/Manifest'
@@ -35,15 +36,12 @@ export default function Home() {
               <Link href="/drivers#apply" className="btn btn-line">Drive for MSA</Link>
             </div>
           </div>
-          <div className="pb-12 lg:col-span-6 lg:py-16">
-            <Photo
+          <div className="pb-14 pr-4 lg:col-span-6 lg:py-16 lg:pr-6">
+            <HeroMedia
               name="hero-truck-highway.jpg"
-              alt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              priority
-              ratio="4 / 3"
+              alt="MSA Transportation Volvo tractor, unit 033, with a 53 ft refrigerated trailer"
               position="50% 62%"
-              className="w-full ring-1 ring-white/10 shadow-[0_30px_60px_rgb(0_0_0/0.35)]"
+              tag="Unit 033 · 53 ft reefer"
             />
           </div>
         </div>

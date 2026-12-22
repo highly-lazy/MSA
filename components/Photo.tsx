@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import Image from 'next/image'
+import blur from '@/lib/blur.json'
 
 // Owner-supplied photo from /public/images. If the file is missing, a neutral
 // asphalt block labelled with the expected file name stands in — never a stock
@@ -60,6 +61,8 @@ export default function Photo({ name, alt, sizes, priority, className = '', rati
         fill
         sizes={sizes}
         priority={priority}
+        placeholder={(blur as Record<string, string>)[name] ? 'blur' : 'empty'}
+        blurDataURL={(blur as Record<string, string>)[name]}
         className="object-cover"
         style={position ? { objectPosition: position } : undefined}
       />

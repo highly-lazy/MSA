@@ -49,6 +49,7 @@ export default function Drivers() {
         photo="fleet-04.jpg"
         photoAlt="Driver side of MSA Transportation unit 033, a new Volvo VNL"
         photoPos="40% 60%"
+        photoTag="Unit 033 · driver side"
       >
         <a href="#apply" className="btn btn-signal">Apply now <Icon name="arrow" /></a>
         <a href="#pay" className="btn btn-line">Pay calculator</a>

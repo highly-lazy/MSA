@@ -29,7 +29,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero label={s.name} crumbs={[{ href: '/services', label: 'Services' }]} title={s.h1} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} photoPos={s.photoPos} photoRatio={s.photoRatio} media={s.photo ? undefined : <LanesSign />}>
+      <PageHero label={s.name} crumbs={[{ href: '/services', label: 'Services' }]} title={s.h1} lede={s.lede} photo={s.photo} photoAlt={s.photoAlt} photoPos={s.photoPos} photoRatio={s.photoRatio} photoTag={s.photoTag} media={s.photo ? undefined : <LanesSign />}>
         <Link href={`/brokers?equipment=${encodeURIComponent(s.name)}#quote`} className="btn btn-signal">Get a {s.name} Quote <Icon name="arrow" /></Link>
         <Link href="/contact" className="btn btn-line">Ask dispatch</Link>
       </PageHero>
