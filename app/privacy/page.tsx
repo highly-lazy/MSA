@@ -13,7 +13,6 @@ export const metadata = pageMeta({
 export default function Privacy() {
   return (
     <LegalPage
-      code="LGL-01"
       title="Privacy Policy"
       updated="December 8, 2026"
       sections={[

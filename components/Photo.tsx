@@ -42,7 +42,7 @@ export default function Photo({ name, alt, sizes, priority, className = '', rati
         className={`relative flex items-start overflow-hidden bg-[#24282c] ${className}`}
       >
         <div className="absolute inset-0 opacity-40 [background:repeating-linear-gradient(135deg,transparent_0_22px,#30353a_22px_23px)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgb(245_184_0/0.07),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgb(90_184_239/0.08),transparent_60%)]" />
         {dev ? (
           <span className="label relative m-3 bg-asphalt px-2 py-1 text-concrete-light">PHOTO: {name}</span>
         ) : (

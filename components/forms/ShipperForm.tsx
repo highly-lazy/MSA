@@ -31,7 +31,7 @@ export default function ShipperForm() {
     <form data-form="SHIPPER" noValidate onSubmit={f.onSubmit} className="relative grid gap-8">
       <Honeypot />
       {/* Live lane readout, like the header of a rate confirmation */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y-2 border-asphalt py-3 font-mono text-sm uppercase" aria-hidden="true">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y-2 border-asphalt py-3 text-sm font-semibold uppercase tracking-wide" aria-hidden="true">
         <span>{from}</span>
         <span className="lane h-[3px] min-w-12 flex-1" />
         <span>{to}</span>

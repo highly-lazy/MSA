@@ -22,12 +22,12 @@ export default function Drivers() {
   return (
     <>
       <PageHero
-        code="DRV"
-        label="Drive for MSA"
-        title={<>Drive new.<br />Run planned.</>}
+        label="Drivers"
+        title={<>CDL-A<br />driver jobs</>}
         lede="We hire experienced CDL-A drivers. New trucks and trailers, round trips and contracted lanes out of Fairless Hills, PA."
         photo="fleet-04.jpg"
-        photoAlt="MSA Transportation unit 033, a new Volvo VNL"
+        photoAlt="Driver side of MSA Transportation unit 033, a new Volvo VNL"
+        photoPos="40% 60%"
       >
         <a href="#apply" className="btn btn-signal">Apply now <Icon name="arrow" /></a>
         <a href={COMPANY.phoneHref} className="btn btn-line">Call {COMPANY.phone}</a>
@@ -36,7 +36,7 @@ export default function Drivers() {
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHead n="01" label="What you get" title={<>The<br />offer</>} />
+            <SectionHead title={<>What you<br />get</>} />
             <Manifest
               className="mt-8"
               rows={[
@@ -50,7 +50,7 @@ export default function Drivers() {
             />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <SectionHead n="02" label="Requirements" title={<>What we<br />look for</>} />
+            <SectionHead label="Requirements" title={<>What we<br />look for</>} />
             <ul className="mt-8 border-t-2 border-asphalt">
               {[
                 <>Valid Class A CDL</>,
@@ -92,7 +92,7 @@ export default function Drivers() {
       <section id="apply" className="scroll-mt-20 bg-asphalt py-20 text-paper md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead dark n="03" label="Application" title={<>Apply<br />in minutes</>} />
+            <SectionHead dark label="Application" title={<>Apply<br />online</>} />
             <p className="mt-6 text-paper/75">Short form. We call you back to talk through the rest.</p>
           </div>
           <div className="bg-paper p-6 text-asphalt sm:p-10 lg:col-span-8">

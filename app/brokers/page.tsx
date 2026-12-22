@@ -1,3 +1,4 @@
+import { CarrierPacket } from '@/components/BrandPanels'
 import CtaBand from '@/components/CtaBand'
 import Icon from '@/components/Icon'
 import Manifest from '@/components/Manifest'
@@ -22,12 +23,10 @@ export default function Brokers() {
   return (
     <>
       <PageHero
-        code="BRK"
-        label="For brokers & shippers"
-        title={<>Set us up.<br />Send the lane.</>}
+        label="Brokers & shippers"
+        title={<>Brokers &amp;<br />shippers</>}
         lede="An asset-based carrier with its own new trucks and trailers. We run contracted lanes for large freight brokers and take spot freight that fits our round trips."
-        photo="fleet-02.jpg"
-        photoAlt="MSA Transportation unit 999 with dry van trailer MSA3026"
+        media={<CarrierPacket />}
       >
         <a href="#quote" className="btn btn-signal">Get a Quote <Icon name="arrow" /></a>
         <a href={packet} className="btn btn-line">Request carrier packet</a>
@@ -37,7 +36,7 @@ export default function Brokers() {
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <SectionHead n="01" label="Carrier setup" title={<>Onboarding<br />paperwork</>} />
+            <SectionHead label="Carrier setup" title={<>Onboarding<br />paperwork</>} />
             <p className="mt-6 text-lg text-asphalt/80">
               Everything a broker setup team needs is available on request. Email us and we send the packet back.
             </p>
@@ -58,7 +57,7 @@ export default function Brokers() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <SectionHead n="02" label="Booking a lane" title="How to book" />
+            <SectionHead label="Booking a lane" title="How to book" />
             <ol className="mt-8 border-t-2 border-asphalt">
               {[
                 ['Send the lane', 'Origin, destination, equipment, dates and weight — the form below or a call.'],
@@ -82,7 +81,7 @@ export default function Brokers() {
       <section id="quote" className="scroll-mt-20 bg-paper-2 py-20 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead n="03" label="Quote" title={<>Request<br />a quote</>} />
+            <SectionHead label="Quote" title={<>Request<br />a quote</>} />
             <p className="mt-6 text-asphalt/80">
               Required fields are marked <span className="text-[#b3261e]">*</span>. Prefer the phone?{' '}
               <a href={COMPANY.phoneHref} className="font-semibold underline">{COMPANY.phone}</a>

@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="lane lane-xmas lane-move" aria-hidden="true" />
       <div className="wrap grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo />
+          <Logo className="h-20 w-auto" />
           <p className="mt-6 max-w-xs text-paper/75">
             Asset-based truckload carrier. Dry van, reefer and power only across the {COMPANY.coverage}.
           </p>
@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <h2 className="label mb-4 text-concrete-light">Reach dispatch</h2>
           <a href={COMPANY.phoneHref} className="block font-display text-4xl font-extrabold transition-colors hover:text-signal">{COMPANY.phone}</a>
-          <a href={`mailto:${COMPANY.email}`} className="mt-2 block font-mono text-sm hover:text-signal">{COMPANY.email}</a>
+          <a href={`mailto:${COMPANY.email}`} className="mt-2 block text-sm hover:text-signal">{COMPANY.email}</a>
           <address className="mt-6 grid gap-4 text-sm not-italic text-paper/80">
             <p><span className="label block text-concrete-light">Office</span>{addressLine(COMPANY.office)}</p>
             <p>
@@ -48,7 +48,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-rule-dark">
-        <div className="wrap label flex flex-col gap-3 py-6 text-concrete-light md:flex-row md:justify-between">
+        <div className="wrap flex flex-col gap-3 py-6 text-sm text-concrete-light md:flex-row md:justify-between">
           <span>© {new Date().getFullYear()} {COMPANY.name}<span className="xmas-only text-signal"> · Happy holidays</span></span>
           <span className="flex gap-6">
             <Link href="/privacy" className="hover:text-signal">Privacy Policy</Link>

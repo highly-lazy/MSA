@@ -20,19 +20,19 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule-dark bg-asphalt text-paper">
+    <header className="sticky top-0 z-40 border-b border-rule bg-white text-asphalt shadow-[0_1px_0_rgb(11_24_48/0.04)]">
       {/* Authority line, like the top of a manifest */}
-      <div className="hidden border-b border-rule-dark md:block">
-        <div className="wrap label flex h-8 items-center justify-between text-concrete-light">
+      <div className="on-dark hidden bg-asphalt md:block">
+        <div className="wrap flex h-8 items-center justify-between text-xs text-concrete-light">
           <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer" className="hover:text-signal">
-            USDOT {COMPANY.usdot} · MC {COMPANY.mc} — verify on FMCSA SAFER ↗
+            USDOT {COMPANY.usdot} · MC {COMPANY.mc} · Verify on FMCSA SAFER ↗
           </a>
-          <span>Office Jamison, PA · Yard Fairless Hills, PA</span>
+          <span>Office: Jamison, PA · Yard: Fairless Hills, PA</span>
         </div>
       </div>
       <div className="wrap flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" aria-label={`${COMPANY.name} — home`} className="text-paper">
-          <Logo />
+        <Link href="/" aria-label={`${COMPANY.name} — home`} className="shrink-0">
+          <Logo priority className="h-11 w-auto md:h-14" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7">
@@ -53,7 +53,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <a href={COMPANY.phoneHref} className="hidden font-mono text-sm hover:text-signal md:inline">
+          <a href={COMPANY.phoneHref} className="hidden text-sm font-semibold hover:text-signal md:inline">
             {COMPANY.phone}
           </a>
           <Link href="/brokers#quote" className="btn btn-signal hidden min-h-11 px-4 text-base sm:inline-flex">
@@ -61,7 +61,7 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center border border-rule-dark lg:hidden"
+            className="grid h-11 w-11 place-items-center border border-rule lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -73,18 +73,17 @@ export default function Header() {
       </div>
       <Lights />
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-asphalt lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="on-dark fixed inset-x-0 top-16 md:top-28 bottom-0 overflow-y-auto bg-asphalt text-paper lg:hidden">
           <ul className="wrap divide-y divide-rule-dark py-4">
-            {NAV.map((n, i) => (
+            {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="flex items-baseline gap-4 py-4 font-display text-4xl font-extrabold uppercase transition-[padding,color] hover:pl-2 hover:text-signal">
-                  <span className="label text-signal">0{i + 1}</span>
+                <Link href={n.href} className="block py-4 font-display text-4xl font-extrabold uppercase transition-[padding,color] hover:pl-2 hover:text-signal">
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="wrap label pb-28 text-concrete-light">
+          <div className="wrap pb-28 text-sm text-concrete-light">
             <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer">USDOT {COMPANY.usdot} · MC {COMPANY.mc} ↗</a>
           </div>
         </nav>

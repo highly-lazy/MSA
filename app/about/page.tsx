@@ -1,4 +1,5 @@
 import Addresses from '@/components/Addresses'
+import { LogoPlate } from '@/components/BrandPanels'
 import CtaBand from '@/components/CtaBand'
 import Manifest from '@/components/Manifest'
 import PageHero from '@/components/PageHero'
@@ -22,17 +23,15 @@ export default function About() {
   return (
     <>
       <PageHero
-        code="ABT"
         label="About"
-        title={<>Two addresses.<br />One dispatch.</>}
+        title={<>About<br />MSA</>}
         lede="MSA Transportation Inc. is an asset-based truckload carrier. We plan freight from our office in Jamison, PA and run it out of our yard in Fairless Hills, PA."
-        photo="fleet-01.jpg"
-        photoAlt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
+        media={<LogoPlate />}
       />
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-14 md:grid-cols-12">
           <div className="md:col-span-6">
-            <SectionHead n="01" label="Who we are" title={<>Carrier,<br />not a broker</>} />
+            <SectionHead label="Who we are" title={<>An asset-based<br />carrier</>} />
             <div className="mt-8 space-y-4 text-lg text-asphalt/80">
               <p>
                 We own the trucks and trailers that haul your freight, and the drivers in them work for us. Our model is simple: lanes contracted with
@@ -60,7 +59,7 @@ export default function About() {
 
       <section className="bg-paper-2 py-20 md:py-28">
         <div className="wrap">
-          <SectionHead n="02" label="Locations" title={<>Office &amp;<br />yard</>} />
+          <SectionHead label="Locations" title={<>Office &amp;<br />yard</>} />
           <div className="mt-12 grid gap-6 md:grid-cols-12">
             <div className="md:col-span-5">
               <Photo

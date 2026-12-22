@@ -7,7 +7,8 @@ export type Service = {
   h1: string
   title: string
   description: string
-  photo: string
+  /** Omit to show the drawn lane sign instead of a photo. */
+  photo?: string
   photoAlt: string
   /** object-position so the truck stays in frame when cropped */
   photoPos?: string
@@ -102,9 +103,7 @@ export const SERVICES: Service[] = [
     title: 'Dedicated Truckload Lanes for Brokers and Shippers',
     description:
       'MSA Transportation Inc. runs dedicated lanes contracted with large freight brokers, plus round trips from Fairless Hills, PA. Dry van, reefer and power only.',
-    photo: 'fleet-01.jpg',
-    photoPos: '60% 55%',
-    photoAlt: 'MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer',
+    photoAlt: 'Highway sign: contracted lanes out of Fairless Hills, PA and round trips back',
     lede: 'Most of our work is planned freight: lanes we run again and again for large freight brokers, built around round trips.',
     points: [
       'Lanes contracted with large freight brokers',

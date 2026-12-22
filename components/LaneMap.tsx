@@ -28,7 +28,7 @@ export default function LaneMap({ className = '' }: { className?: string }) {
             Schematic: trucks run from the Fairless Hills, Pennsylvania yard to every region of the 48 contiguous states
           </title>
           {/* survey grid */}
-          <g stroke="#2c3034" strokeWidth="1">
+          <g stroke="#1d3157" strokeWidth="1">
             {Array.from({ length: 11 }, (_, i) => <line key={`v${i}`} x1={i * 100} y1="0" x2={i * 100} y2="440" />)}
             {Array.from({ length: 5 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 110} x2="1000" y2={i * 110} />)}
           </g>
@@ -38,24 +38,24 @@ export default function LaneMap({ className = '' }: { className?: string }) {
                 className="lane-path"
                 d={curve(d)}
                 fill="none"
-                stroke="#f5b800"
+                stroke="#5ab8ef"
                 strokeWidth="2.5"
                 style={{ ['--len' as string]: 1200, transitionDelay: `${i * 120}ms` }}
               />
-              <path d={curve(d)} fill="none" stroke="#111315" strokeWidth="3" strokeDasharray="14 10" opacity="0.55" />
-              <rect x={d.x - 5} y={d.y - 5} width="10" height="10" fill="#f2efe8" />
-              <text x={d.x} y={d.y + 28} textAnchor="middle" fill="#f2efe8" fontFamily="var(--font-mono)" fontSize="15" letterSpacing="1.5">
+              <path d={curve(d)} fill="none" stroke="#0b1830" strokeWidth="3" strokeDasharray="14 10" opacity="0.55" />
+              <rect x={d.x - 5} y={d.y - 5} width="10" height="10" fill="#f5f6f8" />
+              <text x={d.x} y={d.y + 28} textAnchor="middle" fill="#f5f6f8" fontFamily="var(--font-plex-sans), sans-serif" fontWeight="600" fontSize="15" letterSpacing="1.5">
                 {d.code}
               </text>
-              <text x={d.x} y={d.y + 46} textAnchor="middle" fill="#a9acae" fontFamily="var(--font-mono)" fontSize="11" letterSpacing="1">
+              <text x={d.x} y={d.y + 46} textAnchor="middle" fill="#a7b2c5" fontFamily="var(--font-plex-sans), sans-serif" fontWeight="600" fontSize="11" letterSpacing="1">
                 {d.name.toUpperCase()}
               </text>
             </g>
           ))}
-          <circle className="ping" cx={ORIGIN.x} cy={ORIGIN.y} r="12" fill="none" stroke="#f5b800" strokeWidth="2" />
-          <circle cx={ORIGIN.x} cy={ORIGIN.y} r="11" fill="#f5b800" />
-          <circle cx={ORIGIN.x} cy={ORIGIN.y} r="20" fill="none" stroke="#f5b800" strokeWidth="1.5" />
-          <text x={ORIGIN.x + 26} y={ORIGIN.y + 44} textAnchor="start" fill="#f5b800" fontFamily="var(--font-mono)" fontSize="14" letterSpacing="1.2">
+          <circle className="ping" cx={ORIGIN.x} cy={ORIGIN.y} r="12" fill="none" stroke="#5ab8ef" strokeWidth="2" />
+          <circle cx={ORIGIN.x} cy={ORIGIN.y} r="11" fill="#5ab8ef" />
+          <circle cx={ORIGIN.x} cy={ORIGIN.y} r="20" fill="none" stroke="#5ab8ef" strokeWidth="1.5" />
+          <text x={ORIGIN.x + 26} y={ORIGIN.y + 44} textAnchor="start" fill="#5ab8ef" fontFamily="var(--font-plex-sans), sans-serif" fontWeight="600" fontSize="14" letterSpacing="1.2">
             <tspan x={ORIGIN.x + 26}>FAIRLESS HILLS</tspan>
             <tspan x={ORIGIN.x + 26} dy="18">PA · YARD</tspan>
           </text>

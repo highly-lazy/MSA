@@ -14,47 +14,47 @@ import { SERVICES } from '@/lib/services'
 import { COMPANY, countNew, PLACEHOLDERS } from '@/lib/site'
 
 export default function Home() {
-  const equipment = SERVICES.filter((s) => s.slug !== 'dedicated-lanes')
+  const equipment = SERVICES.filter((s): s is typeof s & { photo: string } => s.slug !== 'dedicated-lanes' && !!s.photo)
   return (
     <>
-      {/* HERO — full-bleed photo, text bottom-left */}
-      <section className="on-dark relative isolate flex min-h-[min(88svh,58rem)] flex-col justify-end overflow-hidden bg-asphalt text-paper">
-        <Photo
-          name="hero-truck-highway.jpg"
-          alt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
-          sizes="100vw"
-          priority
-          position="68% 55%"
-          className="!absolute inset-0 -z-10"
-        />
+      {/* HERO — text left, the whole truck right */}
+      <section className="on-dark relative isolate overflow-hidden bg-asphalt text-paper">
         <Snow />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(17_19_21/0.15)_0%,rgb(17_19_21/0.35)_45%,rgb(17_19_21/0.92)_100%)]" aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(17_19_21/0.85)_0%,rgb(17_19_21/0.55)_38%,transparent_68%)]" aria-hidden="true" />
-        <div className="wrap relative pb-10 pt-24 md:pb-12">
-          <p className="rise rise-1 label text-paper/80"><span className="text-signal">MSA-01</span> / Asset-based truckload carrier · Fairless Hills, PA</p>
-          <h1 className="mt-5 max-w-5xl text-[3.6rem] leading-[0.9] sm:text-8xl lg:text-[7.25rem]">
-            <span className="rise rise-2 inline-block">New trucks.</span><br />
-            <span className="rise rise-3 inline-block">Seasoned drivers.</span><br />
-            <span className="rise rise-4 inline-block text-signal">Your lane.</span>
-          </h1>
-          <p className="rise rise-5 mt-6 max-w-xl text-lg text-paper/85">
-            Dry van, reefer and power only. Round trips and lanes contracted with large freight brokers, across the {COMPANY.coverage}.
-          </p>
-          <div className="rise rise-5 mt-8 flex flex-wrap gap-3">
-            <Link href="/brokers#quote" className="btn btn-signal">Get a Quote <Icon name="arrow" /></Link>
-            <Link href="/drivers#apply" className="btn btn-line">Drive for MSA</Link>
+        <div className="grid lg:grid-cols-12">
+          <div className="wrap py-14 md:py-20 lg:col-span-6 lg:mr-0 lg:py-24 lg:pr-12">
+            <p className="rise rise-1 label text-sky">Asset-based truckload carrier · Fairless Hills, PA</p>
+            <h1 className="rise rise-2 mt-5 text-[3.4rem] leading-[0.92] sm:text-7xl xl:text-[5.5rem]">
+              Dry van, reefer and power&nbsp;only
+            </h1>
+            <p className="rise rise-3 mt-6 max-w-xl text-lg text-paper/85">
+              New trucks and experienced drivers. We run contracted lanes for large freight brokers and take spot loads that fit our round trips, across the {COMPANY.coverage}.
+            </p>
+            <div className="rise rise-4 mt-8 flex flex-wrap gap-3">
+              <Link href="/brokers#quote" className="btn btn-signal">Get a Quote <Icon name="arrow" /></Link>
+              <Link href="/drivers#apply" className="btn btn-line">Drive for MSA</Link>
+            </div>
+          </div>
+          <div className="relative aspect-[4/3] lg:col-span-6 lg:aspect-auto lg:min-h-[34rem]">
+            <Photo
+              name="hero-truck-highway.jpg"
+              alt="MSA Transportation Volvo tractor, unit 033, with a refrigerated trailer"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              priority
+              position="50% 62%"
+              className="!absolute inset-0"
+            />
           </div>
         </div>
-        <dl className="wrap relative grid grid-cols-2 border-t border-paper/20 md:grid-cols-4">
+        <dl className="wrap grid grid-cols-2 border-t border-rule-dark md:grid-cols-4">
           {[
-            ['Equipment', 'DV · RF · PO'],
+            ['Equipment', 'Dry van · Reefer · Power only'],
             ['Coverage', '48 states'],
             ['Yard', 'Fairless Hills, PA'],
             ['Office', 'Jamison, PA'],
           ].map(([k, v]) => (
             <div key={k} className="py-4 pr-4">
-              <dt className="label text-paper/60">{k}</dt>
-              <dd className="font-mono">{v}</dd>
+              <dt className="label text-concrete-light">{k}</dt>
+              <dd className="font-medium">{v}</dd>
             </div>
           ))}
         </dl>
@@ -62,25 +62,22 @@ export default function Home() {
 
       <TrustStrip />
 
-      {/* 01 EQUIPMENT */}
+      {/* EQUIPMENT */}
       <section className="py-20 md:py-28">
         <div className="wrap">
           <SectionHead
-            n="01"
             label="Equipment"
-            title={<>Three ways<br />to move it</>}
+            title={<>What we<br />haul</>}
             lede="Our own tractors and trailers, all new, all dispatched from one yard. Pick the trailer, or bring your own."
           />
           <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
-            {equipment.map((s, i) => (
+            {equipment.map((s) => (
               <Reveal key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="group block">
                   <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="1 / 1" position={s.photoPos} className="zoom" />
                   <div className="card-rule mt-4 flex items-baseline justify-between gap-4 border-b-2 border-asphalt pb-3">
-                    <h3 className="text-4xl group-hover:underline group-hover:decoration-signal group-hover:decoration-4 group-hover:underline-offset-4">
-                      {s.name}
-                    </h3>
-                    <span className={`label ${s.accent === 'cold' ? 'text-[#2f6f95]' : 'text-concrete-dark'}`}>{s.code}-0{i + 1}</span>
+                    <h3 className="text-4xl">{s.name}</h3>
+                    <Icon name="arrow" />
                   </div>
                   <p className="mt-3 max-w-md text-asphalt/80">{s.lede}</p>
                 </Link>
@@ -90,14 +87,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 HOW WE WORK */}
+      {/* HOW WE WORK */}
       <section className="on-dark bg-asphalt py-20 text-paper md:py-28">
         <div className="wrap">
           <SectionHead
             dark
-            n="02"
             label="How we work"
-            title={<>Round trips.<br />Contracted lanes.</>}
+            title={<>Contracted lanes,<br />round trips</>}
             lede="Most of our freight is planned: lanes we run on contract with large freight brokers, built as round trips so trucks come back loaded and drivers come back home."
           />
           <div className="mt-14 grid gap-12 lg:grid-cols-12">
@@ -110,7 +106,7 @@ export default function Home() {
                 ['Repeat', 'Recurring freight becomes a contracted lane.'],
               ].map(([h, p], i) => (
                 <li key={h} className="step grid grid-cols-[3rem_1fr] border-t border-rule-dark py-5">
-                  <span className="label pt-1 text-signal">0{i + 1}</span>
+                  <span className="step-n pt-0.5 font-display text-2xl font-bold text-signal">{i + 1}</span>
                   <span>
                     <span className="font-display text-2xl font-bold uppercase">{h}</span>
                     <span className="mt-1 block text-paper/75">{p}</span>
@@ -122,19 +118,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 FLEET */}
+      {/* FLEET */}
       <section className="py-20 md:py-28">
-        <div className="wrap">
-          <SectionHead n="03" label="Fleet" title={<>New iron,<br />kept that way</>} />
-        </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-8">
-            <Photo name="fleet-04.jpg" alt="MSA Transportation unit 033, a new Volvo VNL, with a refrigerated trailer" sizes="(min-width: 768px) 66vw, 100vw" ratio="16 / 9" position="45% 62%" className="zoom" />
-          </Reveal>
-          <Reveal className="wrap md:col-span-4 md:pl-0">
-            <Photo name="fleet-02.jpg" alt="MSA Transportation unit 999 with dry van trailer MSA3026" sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" position="55% 68%" className="zoom" />
+        <div className="wrap grid gap-12 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-6">
+            <SectionHead label="Fleet" title={<>Our<br />fleet</>} />
+            <p className="mt-6 max-w-lg text-lg text-asphalt/80">
+              New tractors with dry van and reefer trailers, owned by MSA and kept at our yard in Fairless Hills, PA. Every truck gets a pre-trip inspection before it rolls.
+            </p>
+            <Link href="/fleet" className="btn btn-line mt-8">See the fleet <Icon name="arrow" /></Link>
+          </div>
+          <Reveal className="md:col-span-5 md:col-start-8">
             <Manifest
-              className="mt-6"
               rows={[
                 ['Tractors', countNew(PLACEHOLDERS.TRUCK_COUNT)],
                 ['Trailers', countNew(PLACEHOLDERS.TRAILER_COUNT)],
@@ -142,19 +137,18 @@ export default function Home() {
                 ['Home base', 'Fairless Hills, PA'],
               ]}
             />
-            <Link href="/fleet" className="btn btn-line mt-6">See the fleet <Icon name="arrow" /></Link>
           </Reveal>
         </div>
       </section>
 
-      {/* 04 DRIVERS */}
+      {/* DRIVERS */}
       <section className="bg-paper-2 py-20 md:py-28">
         <div className="wrap grid gap-12 md:grid-cols-12 md:items-center">
           <Reveal className="md:col-span-5">
             <Photo name="driver-01.jpg" alt="MSA Transportation driver beside a truck" sizes="(min-width: 768px) 40vw, 100vw" ratio="4 / 5" className="zoom" fallback={<HiringSign />} />
           </Reveal>
           <div className="md:col-span-6 md:col-start-7">
-            <SectionHead n="04" label="Drivers" title={<>Drive new.<br />Get home.</>} />
+            <SectionHead label="Drivers" title={<>CDL-A driving<br />jobs</>} />
             <p className="mt-6 text-lg text-asphalt/80">
               Our drivers have many years on the road, and we keep it that way: new equipment, planned round trips and a dispatcher who picks up the phone.
             </p>
@@ -175,7 +169,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Testimonials n="05" />
+      <Testimonials />
       <CtaBand />
     </>
   )

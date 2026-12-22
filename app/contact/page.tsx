@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function Contact() {
   return (
     <>
-      <PageHero code="CNT" label="Contact" title={<>Talk to<br />dispatch</>} lede="Quotes go fastest through the quote form; drivers apply on the driver page. Everything else, send it here." />
+      <PageHero label="Contact" title={<>Contact<br />us</>} lede="Quotes go fastest through the quote form; drivers apply on the driver page. Everything else, send it here." />
       <section className="py-20 md:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">

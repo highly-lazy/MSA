@@ -13,7 +13,6 @@ export const metadata = pageMeta({
 export default function Terms() {
   return (
     <LegalPage
-      code="LGL-02"
       title="Terms & Conditions"
       updated="December 8, 2026"
       sections={[

@@ -40,6 +40,20 @@ export function HiringSign({ className = '' }: { className?: string }) {
   )
 }
 
+/** Sign used for dedicated lanes wherever a photo would go. */
+export function LanesSign() {
+  return (
+    <GuideSign
+      label="Highway sign: contracted lanes out of Fairless Hills, PA and round trips back"
+      caption="MSA · DEDICATED LANES"
+      rows={[
+        { text: 'Contracted lanes', sub: 'LARGE FREIGHT BROKERS', arrow: '→' },
+        { text: 'Fairless Hills', sub: 'ROUND TRIPS HOME', arrow: '←' },
+      ]}
+    />
+  )
+}
+
 /** Green interstate guide sign with up to three destinations. */
 export function GuideSign({
   rows,

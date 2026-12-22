@@ -1,18 +1,22 @@
 @import 'tailwindcss';
 
-/* Industrial / editorial system: asphalt, paper, concrete, one signal yellow. */
+/* Colours taken from the MSA shield logo: deep navy, royal blue, sky-blue rim.
+   "asphalt" is the navy, "signal" the accent blue. Inside .on-dark sections
+   the accent switches to the logo's light rim blue so it stays readable. */
 @theme {
-  --color-asphalt: #111315;
-  --color-asphalt-2: #1b1e21;
-  --color-paper: #f2efe8;
-  --color-paper-2: #e7e3d9;
-  --color-concrete: #8a8d8f;
-  --color-concrete-dark: #5c5f61; /* AA on paper for small text */
-  --color-concrete-light: #a9acae; /* AA on asphalt for small text */
-  --color-signal: #f5b800;
-  --color-cold: #5fa8d3;
-  --color-rule: #cfcac0;
-  --color-rule-dark: #2c3034;
+  --color-asphalt: #0b1830;
+  --color-asphalt-2: #12244a;
+  --color-paper: #f5f6f8;
+  --color-paper-2: #e7ebf1;
+  --color-concrete: #8a93a3;
+  --color-concrete-dark: #545e70; /* AA on paper for small text */
+  --color-concrete-light: #a7b2c5; /* AA on navy for small text */
+  --color-signal: #1f56d0;
+  --color-brand: #1f56d0;
+  --color-sky: #5ab8ef;
+  --color-cold: #5ab8ef;
+  --color-rule: #d3d9e3;
+  --color-rule-dark: #24375c;
 
   --font-display: var(--font-barlow), 'Arial Narrow', sans-serif;
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
@@ -43,13 +47,14 @@
     letter-spacing: -0.005em;
     text-transform: uppercase;
   }
+  .on-dark { --color-signal: var(--color-sky); }
   :focus-visible {
     outline: 3px solid var(--color-signal);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-asphalt);
+    background: var(--color-brand);
+    color: #fff;
   }
 }
 
@@ -64,12 +69,12 @@
     .wrap { padding-inline: 2.5rem; }
   }
 
-  /* "01 / EQUIPMENT" */
+  /* Small caps-style kicker above headings and in tables. */
   .label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
@@ -101,10 +106,10 @@
     transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-signal { background: var(--color-signal); color: var(--color-asphalt); }
-  .btn-signal:hover { background: #ffc829; }
+  .btn-signal { background: var(--color-brand); color: #fff; }
+  .btn-signal:hover { background: #1a48b0; }
   .btn-ink { background: var(--color-asphalt); color: var(--color-paper); }
-  .btn-ink:hover { background: #2a2e32; }
+  .btn-ink:hover { background: var(--color-asphalt-2); }
   .btn-line { border-color: currentColor; }
   .btn-line:hover { background: var(--color-asphalt); color: var(--color-paper); border-color: var(--color-asphalt); }
   .on-dark .btn-line:hover { background: var(--color-paper); color: var(--color-asphalt); border-color: var(--color-paper); }
@@ -119,9 +124,9 @@
     border-bottom: 1px solid var(--color-rule);
   }
   .manifest dt {
-    font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-concrete-dark);
     padding-top: 0.2rem;
@@ -137,16 +142,16 @@
     font-weight: 500;
     padding: 0 0.3em;
     outline: 1px dashed var(--color-signal);
-    background: rgb(245 184 0 / 0.12);
+    background: color-mix(in srgb, var(--color-signal) 12%, transparent);
     overflow-wrap: anywhere;
   }
 
   /* Form controls */
   .field { display: grid; gap: 0.35rem; min-width: 0; }
   .field-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-concrete-dark);
   }
@@ -155,13 +160,13 @@
     width: 100%;
     min-height: 3rem;
     padding: 0.7rem 0.85rem;
-    border: 1.5px solid #b9b4a9;
+    border: 1.5px solid #b6bfcd;
     border-radius: var(--radius-sm);
-    background: #fbfaf6;
+    background: #fff;
     color: var(--color-asphalt);
     font-size: 1rem; /* 16px: no iOS zoom */
   }
-  .input:focus { outline: none; border-color: var(--color-asphalt); box-shadow: 0 0 0 3px var(--color-signal); }
+  .input:focus { outline: none; border-color: var(--color-asphalt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 35%, transparent); }
   .input[aria-invalid='true'] { border-color: #b3261e; }
   textarea.input { min-height: 7rem; resize: vertical; }
   select.input {
@@ -274,7 +279,7 @@
 
 /* Manifest rows light up like a highlighted line on a bill of lading. */
 .manifest > div { transition: background-color 0.2s, padding-left 0.25s; box-shadow: inset 0 0 0 0 var(--color-signal); }
-.manifest > div:hover { background: rgb(245 184 0 / 0.1); padding-left: 0.6rem; box-shadow: inset 3px 0 0 0 var(--color-signal); }
+.manifest > div:hover { background: color-mix(in srgb, var(--color-signal) 8%, transparent); padding-left: 0.6rem; box-shadow: inset 3px 0 0 0 var(--color-signal); }
 
 /* Numbered steps */
 .step { transition: background-color 0.2s, padding-left 0.25s; }
@@ -287,7 +292,7 @@
 
 /* Form fields lift slightly on focus */
 .input { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-.input:hover { border-color: #8f8a80; }
+.input:hover { border-color: #8592a8; }
 
 /* Hero headline: lines rise in one after another on load. */
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
@@ -358,9 +363,9 @@ html.xmas .xmas-only.block { display: block !important; }
   background: #3a3f44;
 }
 .bulb:nth-child(4n + 1) { --c: var(--xmas-red); animation-delay: 0s; }
-.bulb:nth-child(4n + 2) { --c: var(--color-signal); animation-delay: 0.6s; }
+.bulb:nth-child(4n + 2) { --c: #f5b800; animation-delay: 0.6s; }
 .bulb:nth-child(4n + 3) { --c: var(--xmas-green); animation-delay: 1.2s; }
-.bulb:nth-child(4n + 4) { --c: #f2efe8; animation-delay: 1.8s; }
+.bulb:nth-child(4n + 4) { --c: #5ab8ef; animation-delay: 1.8s; }
 .bulb:nth-child(odd) { top: 6px; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
 

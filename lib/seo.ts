@@ -42,6 +42,7 @@ export function jsonLd() {
         '@id': org,
         name: COMPANY.name,
         url: SITE_URL,
+        logo: `${SITE_URL}/brand/msa-logo.png`,
         telephone: '+1-267-251-7878',
         email: COMPANY.email,
         address: [postal(COMPANY.office), postal(COMPANY.yard)],

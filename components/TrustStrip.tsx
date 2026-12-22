@@ -20,7 +20,7 @@ export default function TrustStrip() {
         {items.map(([k, v]) => (
           <div key={k} className="trust-cell border-l border-rule-dark py-6 pl-4 odd:border-l-0 odd:pl-0 md:odd:border-l md:odd:pl-4 md:first:border-l-0 md:first:pl-0">
             <dt className="label text-concrete-light">{k}</dt>
-            <dd className="mt-1 font-mono text-lg">{v}</dd>
+            <dd className="mt-1 text-lg font-medium">{v}</dd>
           </div>
         ))}
       </dl>
