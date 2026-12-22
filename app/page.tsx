@@ -21,7 +21,7 @@ export default function Home() {
       <section className="on-dark relative isolate overflow-hidden bg-asphalt text-paper">
         <Snow />
         <div className="grid lg:grid-cols-12">
-          <div className="wrap py-14 md:py-20 lg:col-span-6 lg:mr-0 lg:py-24 lg:pr-12">
+          <div className="wrap py-14 md:py-20 lg:col-span-6 lg:mr-0 lg:max-w-none lg:py-24 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]">
             <p className="rise rise-1 label text-sky">Asset-based truckload carrier · Fairless Hills, PA</p>
             <h1 className="rise rise-2 mt-5 text-[3.4rem] leading-[0.92] sm:text-7xl xl:text-[5.5rem]">
               Dry van, reefer and power&nbsp;only
@@ -133,7 +133,7 @@ export default function Home() {
               rows={[
                 ['Tractors', countNew(PLACEHOLDERS.TRUCK_COUNT)],
                 ['Trailers', countNew(PLACEHOLDERS.TRAILER_COUNT)],
-                ['Types', 'Dry van · Reefer'],
+                ['Types', '53 ft dry van · 53 ft reefer'],
                 ['Home base', 'Fairless Hills, PA'],
               ]}
             />

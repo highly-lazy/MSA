@@ -54,8 +54,8 @@ export default function Fleet() {
             className="md:col-span-6 md:col-start-7"
             rows={[
               ['Tractors', countNew(PLACEHOLDERS.TRUCK_COUNT)],
-              ['Dry van trailers', 'New'],
-              ['Reefer trailers', 'New'],
+              ['Dry van trailers', '53 ft, new'],
+              ['Reefer trailers', '53 ft, new'],
               ['Total trailers', PLACEHOLDERS.TRAILER_COUNT],
               ['Power only', 'Tractor + driver for your trailer'],
               ['Yard', 'Fairless Hills, PA'],

@@ -36,12 +36,14 @@ export const SERVICES: Service[] = [
     lede: 'Full truckload dry freight on our own trucks and trailers, run by drivers with years behind the wheel.',
     points: [
       'Full truckload, one shipper per trailer',
+      'New 53 ft dry van trailers',
       'Spot loads and recurring lanes',
       'Round trips planned from our Fairless Hills, PA yard',
       'Dispatch you can reach by phone',
     ],
     manifest: [
       ['Equipment', 'Dry van trailer'],
+      ['Trailer length', '53 ft'],
       ['Load type', 'Full truckload'],
       ['Coverage', COMPANY.coverage],
       ['Booking', 'Spot or contracted lane'],
@@ -61,12 +63,13 @@ export const SERVICES: Service[] = [
     lede: 'Temperature-controlled freight in new reefer trailers. Tell us the set point and we run it to spec.',
     points: [
       'Continuous or cycle mode, set to your bill of lading',
-      'New reefer trailers',
+      'New 53 ft reefer trailers',
       'Drivers experienced with temperature-sensitive freight',
       'Recurring lanes with large freight brokers',
     ],
     manifest: [
       ['Equipment', 'Refrigerated trailer'],
+      ['Trailer length', '53 ft'],
       ['Temperature range', PLACEHOLDERS.REEFER_RANGE],
       ['Coverage', COMPANY.coverage],
       ['Booking', 'Spot or contracted lane'],

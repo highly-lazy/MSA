@@ -13,8 +13,8 @@ export function CarrierPacket() {
   return (
     <div role="img" aria-label="Carrier packet: W-9, certificate of insurance and operating authority" className="relative h-full overflow-hidden bg-asphalt-2">
       <div className="absolute inset-0 opacity-30 [background:radial-gradient(circle_at_30%_20%,#2a4c8f,transparent_60%)]" />
-      <div className="absolute inset-0 grid place-items-center p-8">
-        <div className="relative h-[19rem] w-[15rem] sm:h-[22rem] sm:w-[17rem]">
+      <div className="absolute inset-0 grid place-items-center p-6">
+        <div className="relative h-[15rem] w-[12rem] xl:h-[19rem] xl:w-[15rem]">
           {sheets.map((s, i) => (
             <div
               key={s.title}

@@ -36,7 +36,7 @@ export default function Services() {
             </div>
             <div className="md:col-span-4">
               {s.photo ? (
-                <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio="4 / 3" position={s.photoPos} className="zoom" />
+                <Photo name={s.photo} alt={s.photoAlt} sizes="(min-width: 768px) 33vw, 100vw" ratio={s.photoRatio ? '4 / 5' : '4 / 3'} position={s.photoPos} className="zoom" />
               ) : (
                 <div className="aspect-[4/3] overflow-hidden bg-asphalt-2"><LanesSign /></div>
               )}
