@@ -24,17 +24,19 @@ const OFFER: [string, string][] = [
   ['Or percentage', `${DRIVER_PAY.percentMin}% to ${DRIVER_PAY.percentMax}% of the truck's gross, set by your experience.`],
   ['Solo gross', `Solo trucks are planned to gross ${usd(DRIVER_PAY.soloGrossMin)}–${usd(DRIVER_PAY.soloGrossMax)} a week.`],
   ['Team gross', `Team trucks are planned to gross ${usd(DRIVER_PAY.teamGrossMin)}+ a week.`],
-  ['No experience?', 'We train you and put you in a truck.'],
+  ['New to trucking?', 'Ask about our training program: we train you and put you in a truck.'],
   ['Domiciled & non-domiciled', 'We hire both domiciled and non-domiciled CDL holders.'],
 ]
 
 const REQUIREMENTS = [
   'Valid Class A CDL',
+  'Minimum 2 years of verifiable tractor-trailer experience',
+  'At least 23 years old',
+  'Active DOT-certified medical card',
+  'No serious violations within the last 3 years',
   'Clean background check',
   'Clean driving record (MVR)',
-  'Current DOT medical card',
   'Pass a pre-employment DOT drug test and FMCSA Clearinghouse query',
-  '21 years or older',
   'Authorized to work in the United States',
   'Read and speak English well enough for DOT rules',
 ]
@@ -45,7 +47,7 @@ export default function Drivers() {
       <PageHero
         label="Drivers"
         title={<>CDL-A<br />driver jobs</>}
-        lede={`${PAY_SUMMARY}. Solo and team, experienced or new: we train drivers without experience. New trucks, 53 ft trailers, round trips out of Fairless Hills, PA.`}
+        lede={`${PAY_SUMMARY}. Solo and team, with a training program for new drivers. New trucks, 53 ft trailers, round trips out of Fairless Hills, PA.`}
         photo="fleet-04.jpg"
         photoAlt="Driver side of MSA Transportation unit 033, a new Volvo VNL"
         photoPos="40% 60%"
@@ -88,7 +90,7 @@ export default function Drivers() {
         <div className="wrap grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHead label="Requirements" title={<>What we<br />look for</>} />
-            <p className="mt-6 text-lg text-asphalt/80">No experience is fine: we train you. These are the things the law and our insurance need from every driver.</p>
+            <p className="mt-6 text-lg text-asphalt/80">For experienced drivers, these are the requirements. New to trucking? Apply anyway and ask about our training program.</p>
             <ul className="mt-8 border-t-2 border-asphalt">
               {REQUIREMENTS.map((r) => (
                 <li key={r} className="step flex gap-4 border-b border-rule py-4 text-lg">

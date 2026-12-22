@@ -150,14 +150,14 @@ export default function Home() {
           <div className="md:col-span-6 md:col-start-7">
             <SectionHead label="Drivers" title={<>CDL-A driving<br />jobs</>} />
             <p className="mt-6 text-lg text-asphalt/80">
-              Paid per mile or by percentage, solo or team. New to trucking? We train you and put you in a truck. Use the pay calculator to see what you could earn.
+              Paid per mile or by percentage, solo or team. New to trucking? Ask about our training program. Use the pay calculator to see what you could earn.
             </p>
             <Manifest
               className="mt-8"
               rows={[
                 ['Pay', PAY_SUMMARY],
                 ['Solo / team', 'Both'],
-                ['No experience', 'We train you'],
+                ['New drivers', 'Training program'],
                 ['Equipment', 'New trucks and trailers'],
                 ['Runs', 'Round trips · Regional · OTR'],
               ]}
